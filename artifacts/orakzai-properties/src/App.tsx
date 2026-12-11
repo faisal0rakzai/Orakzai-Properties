@@ -180,8 +180,8 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
         {/* ── Word-mark ─────────────────────────────────── */}
         <div style={{ fontSize: 32, fontWeight: 900, letterSpacing: "-0.6px", lineHeight: 1, marginBottom: 9,
           animation: "splashFade 0.5s 0.15s both" }}>
-          <span style={{ color: "#C9A84C" }}>Okz</span>
-          <span style={{ color: "#EAECEF" }}>byte</span>
+          <span style={{ color: "#C9A84C" }}>Ora</span>
+          <span style={{ color: "#EAECEF" }}>x</span>
         </div>
 
         {/* ── Tagline ───────────────────────────────────── */}
