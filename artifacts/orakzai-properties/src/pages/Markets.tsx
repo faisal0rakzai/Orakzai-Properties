@@ -62,7 +62,7 @@ const OKBOND_CUSTOM: CryptoAsset = {
   rank: 6,
   id: "okbond",
   symbol: "OKBOND",
-  name: "Orakzai Bond",
+  name: "Orax Bond",
   image: "OKBOND_LOCAL",   // sentinel — resolved to the local logo in JSX
   price: 0.00028800,
   change24h: +0.94,

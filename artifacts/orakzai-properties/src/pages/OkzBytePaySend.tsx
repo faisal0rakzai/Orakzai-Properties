@@ -1,6 +1,6 @@
 /**
- * OkzBytePaySend — "Send via OkzByte Pay" screen
- * Send crypto to another OkzByte user by UID or QR scan.
+ * OraxPaySend — "Send via Orax Pay" screen
+ * Send crypto to another Orax user by UID or QR scan.
  */
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -244,7 +244,7 @@ function ConfirmSheet({
               {[
                 { label: "To (UID)", value: recipientUid },
                 { label: "Amount",  value: `${amount} ${coin}` },
-                { label: "Network", value: "OkzByte Internal" },
+                { label: "Network", value: "Orax Internal" },
                 { label: "Fee",     value: "0.00 (Free)" },
               ].map(({ label, value }) => (
                 <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -337,7 +337,7 @@ function SuccessOverlay({ show, amount, coin, uid, onDone }: {
 }
 
 /* ─── Main Component ─────────────────────────────────────────────────────────── */
-export default function OkzBytePaySend() {
+export default function OraxPaySend() {
   const [, setLocation] = useLocation();
   const { user } = useUser();
   const profilePhoto = useProfilePhoto();
@@ -375,7 +375,7 @@ export default function OkzBytePaySend() {
   const canSend    = isValidUid && isValidAmt;
 
   const handleSend = useCallback(() => {
-    if (!isValidUid) { setUidError("Enter a valid OkzByte UID (min 6 digits)"); return; }
+    if (!isValidUid) { setUidError("Enter a valid Orax UID (min 6 digits)"); return; }
     if (!isValidAmt) return;
     setUidError("");
     setShowConfirm(true);
@@ -419,7 +419,7 @@ export default function OkzBytePaySend() {
 
         <div style={{ textAlign: "center" }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: D.fg, letterSpacing: "-0.01em" }}>
-            Send (OkzByte Pay)
+            Send (Orax Pay)
           </div>
         </div>
 
@@ -509,7 +509,7 @@ export default function OkzBytePaySend() {
             <input
               type="tel"
               inputMode="numeric"
-              placeholder="Enter OkzByte UID"
+              placeholder="Enter Orax UID"
               value={recipientUid}
               onChange={e => { setRecipientUid(e.target.value.replace(/\D/g, "")); setUidError(""); }}
               style={{

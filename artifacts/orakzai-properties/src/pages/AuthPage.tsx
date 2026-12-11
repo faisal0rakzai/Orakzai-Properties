@@ -199,7 +199,7 @@ function EmailAuth({ mode, onSwitch, onForgot }: { mode: AuthMode; onSwitch: () 
       else {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         await updateProfile(cred.user, { displayName: name });
-        // Eagerly generate & cache OkzByte UID + deposit addresses for new user
+        // Eagerly generate & cache Orax UID + deposit addresses for new user
         getUserCryptoProfile(cred.user.uid);
       }
       setLocation("/");
@@ -370,7 +370,7 @@ function PhoneAuth() {
 export default function AuthPage({ defaultMode = "signin" }: { defaultMode?: "signin" | "signup" }) {
   const [mode, setMode] = useState<AuthMode>(defaultMode);
   const [method, setMethod] = useState<AuthMethod>("email");
-  const logoSrc = `${window.location.origin}${basePath}/logo-ob-shield.png`;
+  const logoSrc = `${window.location.origin}${basePath}/orax-logo.png`;
 
   useEffect(() => { setMode(defaultMode); }, [defaultMode]);
 
@@ -384,11 +384,11 @@ export default function AuthPage({ defaultMode = "signin" }: { defaultMode?: "si
 
       {/* Branding */}
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 28 }}>
-        <img src={logoSrc} alt="Orakzai Properties"
-          onError={(e) => { (e.target as HTMLImageElement).src = `${window.location.origin}${basePath}/logo-shield.png`; }}
+        <img src={logoSrc} alt="Orax Properties"
+          onError={(e) => { (e.target as HTMLImageElement).src = `${window.location.origin}${basePath}/orax-logo.png`; }}
           style={{ width: 76, height: 76, objectFit: "contain", filter: "drop-shadow(0 0 24px rgba(212,175,55,0.45))" }} />
         <div style={{ marginTop: 12, textAlign: "center" }}>
-          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 18, fontWeight: 800, color: GOLD, letterSpacing: "0.22em", textTransform: "uppercase" }}>ORAKZAI</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 18, fontWeight: 800, color: GOLD, letterSpacing: "0.22em", textTransform: "uppercase" }}>ORAX</div>
           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 9, color: "rgba(212,175,55,0.5)", letterSpacing: "0.35em", textTransform: "uppercase", marginTop: 2 }}>Properties</div>
           <div style={{ width: 44, height: 1, background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`, margin: "8px auto 0" }} />
         </div>
@@ -409,7 +409,7 @@ export default function AuthPage({ defaultMode = "signin" }: { defaultMode?: "si
               {isForgot ? "Reset Password" : mode === "signin" ? "Welcome Back" : "Create Account"}
             </h1>
             <p style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", margin: 0, lineHeight: 1.6 }}>
-              {isForgot ? "Enter your email to receive a reset link" : mode === "signin" ? "Sign in to your Orakzai Properties account" : "Join the sovereign real estate platform"}
+              {isForgot ? "Enter your email to receive a reset link" : mode === "signin" ? "Sign in to your Orax Properties account" : "Join the sovereign real estate platform"}
             </p>
           </motion.div>
         </AnimatePresence>

@@ -326,7 +326,7 @@ router.get("/wallet/receipt/:txnId", requireAuth, async (req: any, res) => {
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#050d1a;color:#e2e8f0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
 .card{background:linear-gradient(160deg,#0a1628 0%,#0f1e35 100%);border:1px solid #C9A84C44;border-radius:1.5rem;padding:2.5rem;max-width:480px;width:100%;box-shadow:0 0 60px #C9A84C11}
 .logo{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
-.logo-icon{width:2.5rem;height:2.5rem;background:#C9A84C;border-radius:.5rem;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.logo-icon{width:2.5rem;height:2.5rem;border-radius:.5rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .brand{color:#C9A84C;font-weight:700;font-size:1.1rem}
 .sub{color:#4a6080;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase}
 .divider{border:none;border-top:1px solid #1e3a5f;margin:1.5rem 0}
@@ -349,9 +349,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#050d1a;color:#e2e8f
 <body>
 <div class="card">
   <div class="logo">
-    <div class="logo-icon">🏛</div>
+    <div class="logo-icon"><img src="/orax-logo.png" alt="Orax" style="width:100%;height:100%;object-fit:contain" /></div>
     <div>
-      <div class="brand">Orakzai Properties</div>
+      <div class="brand">Orax</div>
       <div class="sub">Wallet Receipt</div>
     </div>
   </div>
@@ -368,7 +368,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#050d1a;color:#e2e8f
   </div>
   <hr class="divider">
   <div class="footer">
-    Orakzai Group · Islamabad, Pakistan<br>
+    Orax Group · Islamabad, Pakistan<br>
     This is a digital receipt. All transactions are secured and logged.<br>
     <strong style="color:#C9A84C">support@orakzai.pk</strong>
   </div>

@@ -31,7 +31,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
 
   const RWA_PAIRS = [
     { symbol: "DHA9",   quote: "USDT", name: "DHA Phase 9 Plot",       price: "0.00010", chg: "+2.78", pos: true,  logo: undefined },
-    { symbol: "OKBOND", quote: "USDT", name: "OkzByte OKBOND",        price: "0.00029", chg: "+0.94", pos: true,  logo: "tokens/token-obk.png" },
+    { symbol: "OKBOND", quote: "USDT", name: "Orax OKBOND",        price: "0.00029", chg: "+0.94", pos: true,  logo: "tokens/token-obk.png" },
     { symbol: "BTI",    quote: "USDT", name: "Bahria Town Islamabad",  price: "0.00010", chg: "+1.62", pos: true,  logo: undefined },
     { symbol: "ASC",    quote: "USDT", name: "Azan Smart City",        price: "0.00010", chg: "-0.36", pos: false, logo: "tokens/token-asc.jpg" },
     { symbol: "CSC",    quote: "USDT", name: "Capital Smart City",     price: "0.00010", chg: "+1.24", pos: true,  logo: "tokens/token-csc.jpg" },
@@ -67,7 +67,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
   ];
 
   const FEATURED_AGENTS = [
-    { id:1, name:"OkzByte", type:"Registered Exchange", city:"Lahore", verified:true, rating:5.0, reviews:412, listings:120, avatar:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=200&q=80", badge:"Top Agency" },
+    { id:1, name:"Orax", type:"Registered Exchange", city:"Lahore", verified:true, rating:5.0, reviews:412, listings:120, avatar:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=200&q=80", badge:"Top Agency" },
     { id:2, name:"Usman Malik",        type:"Independent Agent",  city:"Lahore", verified:true, rating:4.9, reviews:187, listings:34,  avatar:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80", badge:"#1 DHA" },
     { id:3, name:"Sara Ahmed",         type:"Independent Agent",  city:"Islamabad", verified:true, rating:4.7, reviews:94, listings:18, avatar:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80", badge:null },
     { id:4, name:"Pak Realty Group",   type:"Registered Agency",  city:"Karachi", verified:true, rating:4.6, reviews:228, listings:87, avatar:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=80", badge:"Top Agency" },
@@ -115,7 +115,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
   const COUNTDOWN_PROJECTS = [
     { name: "AZAN SMART CITY", symbol: "ASC", logo: "🏙️", endsIn: "02:14:35", status: "Pre-Launch", color: GOLD },
     { name: "DHA ISLAMABAD PLOTS", symbol: "DHAISB", logo: "🏡", endsIn: "08:42:11", status: "Live", color: "#10b981" },
-    { name: "OKZBYTE TOWER", symbol: "OTF", logo: "🏢", endsIn: "1d 04:30:00", status: "Funding", color: "#06b6d4" },
+    { name: "ORAX TOWER", symbol: "OTF", logo: "🏢", endsIn: "1d 04:30:00", status: "Funding", color: "#06b6d4" },
     { name: "PALM ESTATES DUBAI", symbol: "PED", logo: "🌴", endsIn: "3d 12:00:00", status: "Upcoming", color: "#8b5cf6" },
     { name: "ISTANBUL LUXURY VILLA", symbol: "ILV", logo: "🕌", endsIn: "5d 00:00:00", status: "Upcoming", color: "#f97316" },
   ];
@@ -140,7 +140,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
 
   const PROPERTIES: Property[] = [
     { id: 1, category: "Buy", type: "buy", title: "DHA Phase 6 – 1 Kanal Bungalow", location: "DHA Phase 6, Lahore", city: "Lahore", country: "Pakistan", developer: "DHA", priceLabel: "₨ 4.5 Cr", price: 45000000, beds: 5, baths: 5, areaSqFt: 4500, roi: null, rentalYield: null, status: "Available", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80", tag: "Hot Deal", tagColor: "#ef4444", verified: true, tokenized: false, ownership: null, monthlyIncome: null, completion: null, lat: 31.5204, lng: 74.3587 },
-    { id: 2, category: "Investment", type: "investment", title: "Orakzai Tower – Fractional Share", location: "Bahria Town, Lahore", city: "Lahore", country: "Pakistan", developer: "Orakzai Group", priceLabel: "From ₨ 10L", price: 1000000, beds: 0, baths: 0, areaSqFt: 0, roi: "20% p.a.", rentalYield: "8.4%", status: "Funding", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80", tag: "20% ROI", tagColor: "#10b981", verified: true, tokenized: true, ownership: "2.5%", monthlyIncome: "₨ 65K", completion: "Q2 2026", lat: 31.3612, lng: 74.2028 },
+    { id: 2, category: "Investment", type: "investment", title: "Orax Tower – Fractional Share", location: "Bahria Town, Lahore", city: "Lahore", country: "Pakistan", developer: "Orax Group", priceLabel: "From ₨ 10L", price: 1000000, beds: 0, baths: 0, areaSqFt: 0, roi: "20% p.a.", rentalYield: "8.4%", status: "Funding", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80", tag: "20% ROI", tagColor: "#10b981", verified: true, tokenized: true, ownership: "2.5%", monthlyIncome: "₨ 65K", completion: "Q2 2026", lat: 31.3612, lng: 74.2028 },
     { id: 3, category: "Luxury", type: "luxury", title: "Palm Villa – Sea View Estate", location: "DHA Phase 8, Karachi", city: "Karachi", country: "Pakistan", developer: "Emaar Pakistan", priceLabel: "₨ 22 Cr", price: 220000000, beds: 7, baths: 8, areaSqFt: 12000, roi: null, rentalYield: "5.2%", status: "Available", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80", tag: "Luxury", tagColor: GOLD, verified: true, tokenized: false, ownership: null, monthlyIncome: "₨ 5.5L", completion: "Ready", lat: 24.8607, lng: 67.0011 },
     { id: 4, category: "Booking", type: "booking", title: "Azan Smart City – 5 Marla Plot", location: "Chakri Road, Rawalpindi", city: "Rawalpindi", country: "Pakistan", developer: "Azan Group", priceLabel: "₨ 35L", price: 3500000, beds: 0, baths: 0, areaSqFt: 1125, roi: "22% p.a.", rentalYield: null, status: "Pre-Launch", image: "https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=80", tag: "Pre-Launch", tagColor: GOLD, verified: true, tokenized: true, ownership: null, monthlyIncome: null, completion: "Q4 2027", lat: 33.5651, lng: 73.0169 },
     { id: 5, category: "International", type: "international", title: "Marina Heights – Dubai", location: "Dubai Marina, UAE", city: "Dubai", country: "UAE", developer: "Emaar Properties", priceLabel: "AED 2.8M", price: 280000000, beds: 3, baths: 3, areaSqFt: 2200, roi: "12.4%", rentalYield: "7.8%", status: "Ready", image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80", tag: "12% ROI", tagColor: "#10b981", verified: true, tokenized: true, ownership: "1%", monthlyIncome: "AED 18K", completion: "Ready", lat: 25.0805, lng: 55.1403 },
@@ -400,7 +400,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
   function InvestmentPanel() {
     const [, nav] = useLocation();
     const investments = [
-      { title: "Orakzai Tower – Fractional", roi: "20% p.a.", yld: "8.4%", min: "₨ 10L", tokenized: true, available: "37% left", color: "#10b981" },
+      { title: "Orax Tower – Fractional", roi: "20% p.a.", yld: "8.4%", min: "₨ 10L", tokenized: true, available: "37% left", color: "#10b981" },
       { title: "Azan Smart City Phase 1", roi: "22% p.a.", yld: null as string | null, min: "₨ 35L", tokenized: true, available: "21% left", color: GOLD },
       { title: "DHA Phase 9 – Fractional", roi: "16% p.a.", yld: "6.8%", min: "₨ 5L", tokenized: true, available: "52% left", color: "#3b82f6" },
     ];
@@ -629,7 +629,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
                         <span style={{ fontWeight: 700, fontSize: 13 }}>Notifications</span>
                         <button onClick={() => setNotifOpen(false)} style={{ background: "none", border: "none", cursor: "pointer" }}><X size={14} color="#8B93A7" /></button>
                       </div>
-                      {["New listing: Dubai Marina 3-bed", "Azan Smart City Phase 1 update", "Orakzai Tower funding 62%", "Price alert: DHA Phase 6 plot"].map((n, i) => (
+                      {["New listing: Dubai Marina 3-bed", "Azan Smart City Phase 1 update", "Orax Tower funding 62%", "Price alert: DHA Phase 6 plot"].map((n, i) => (
                         <motion.div key={i} whileHover={{ background: "rgba(255,255,255,0.04)" }} onClick={() => { setLocation("/notifications"); setNotifOpen(false); }}
                           style={{ padding: "12px 16px", borderBottom: `1px solid ${BORDER}`, cursor: "pointer", display: "flex", alignItems: "flex-start", gap: 10 }}>
                           <span style={{ width: 6, height: 6, borderRadius: "50%", background: GOLD, flexShrink: 0, marginTop: 4 }} />

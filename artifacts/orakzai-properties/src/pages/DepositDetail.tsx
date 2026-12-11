@@ -186,7 +186,7 @@ export default function DepositDetail() {
 
           <div style={{ fontSize: 12, color: D.mid, lineHeight: 1.6, maxWidth: 300, margin: "0 auto" }}>
             {isDeposit
-              ? "Crypto has arrived in your OkzByte account. View your spot account balance for more details."
+              ? "Crypto has arrived in your Orax account. View your spot account balance for more details."
               : `Trade executed successfully on your Spot account.`}
           </div>
         </div>

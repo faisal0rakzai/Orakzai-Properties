@@ -21,7 +21,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
    the Supabase mapping below. */
 const MARKETPLACE_FALLBACKS: Record<number, Record<string, any>> = {
   101: { id: 101, category: "buy", type: "house", title: "5 Marla Modern Luxury Villa", city: "Lahore", location: "DHA Phase 6, Lahore", price: 28500000, price_label: "PKR 2.85 Cr", images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=88"], beds: 4, baths: 5, area_sqft: 2250, description: "A newly finished modern villa in DHA Phase 6 with premium materials, refined interiors, and secure family-focused planning.", owner_name: "Sovereign Estates", owner_phone: "", is_verified: true, is_available: true, tag: "New" },
-  102: { id: 102, category: "buy", type: "house", title: "1 Kanal Executive Residence", city: "Lahore", location: "Bahria Town, Lahore", price: 67500000, price_label: "PKR 6.75 Cr", images: ["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=88"], beds: 5, baths: 6, area_sqft: 4500, description: "An executive residence with generous living areas, private circulation, and a premium Bahria Town address.", owner_name: "Orakzai Properties", owner_phone: "", is_verified: true, is_available: true, tag: "Sovereign Verified" },
+  102: { id: 102, category: "buy", type: "house", title: "1 Kanal Executive Residence", city: "Lahore", location: "Bahria Town, Lahore", price: 67500000, price_label: "PKR 6.75 Cr", images: ["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=88"], beds: 5, baths: 6, area_sqft: 4500, description: "An executive residence with generous living areas, private circulation, and a premium Bahria Town address.", owner_name: "Orax Properties", owner_phone: "", is_verified: true, is_available: true, tag: "Sovereign Verified" },
   103: { id: 103, category: "buy", type: "house", title: "Sea View Luxury Villa", city: "Karachi", location: "DHA Phase 8, Karachi", price: 220000000, price_label: "PKR 22 Cr", images: ["https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600&q=88"], beds: 7, baths: 8, area_sqft: 12000, description: "A landmark coastal villa designed for high-end family living, entertaining, and long-term value.", owner_name: "Emaar Pakistan", owner_phone: "", is_verified: true, is_available: true, tag: "Luxury" },
   104: { id: 104, category: "buy", type: "commercial", title: "Corner Commercial Plaza", city: "Islamabad", location: "Blue Area, Islamabad", price: 115000000, price_label: "PKR 11.5 Cr", images: ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=88"], beds: 0, baths: 4, area_sqft: 5800, description: "A high-visibility corner commercial asset in Islamabad's central business district, suited to retail, office, or mixed use.", owner_name: "Capital Realty Group", owner_phone: "", is_verified: true, is_available: true, tag: "Income Asset" },
   105: { id: 105, category: "buy", type: "house", title: "Marina Heights Residence", city: "Dubai", location: "Dubai Marina, Dubai", price: 2800000, price_label: "AED 2.8M", images: ["https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=88"], beds: 3, baths: 3, area_sqft: 2200, description: "A refined Dubai Marina residence with sea views, resort-grade amenities, and strong international rental demand.", owner_name: "Emaar Properties", owner_phone: "", is_verified: true, is_available: true, tag: "12.4% ROI" },
@@ -472,8 +472,8 @@ export default function PropertyDetail() {
   const waNum   = property?.whatsapp_number || property?.whatsappNumber
                || property?.owner_phone    || property?.ownerPhone;
   const waText  = isRental
-    ? `Hello, I am interested in renting your property *${property?.title ?? ""}* listed for ${formatPrice(Number(property?.price ?? 0), "rent")}/month on Orakzai Properties. Is it still available?`
-    : `Hi, I saw your property *${property?.title ?? ""}* on Orakzai Properties and I am interested. Could you please share more details?`;
+    ? `Hello, I am interested in renting your property *${property?.title ?? ""}* listed for ${formatPrice(Number(property?.price ?? 0), "rent")}/month on Orax Properties. Is it still available?`
+    : `Hi, I saw your property *${property?.title ?? ""}* on Orax Properties and I am interested. Could you please share more details?`;
   const waLink  = waNum ? `https://wa.me/${waNum.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(waText)}` : null;
   const catStyle = CAT_STYLE[property?.category ?? ""] ?? CAT_STYLE.buy;
   const TypeIcon = TYPE_ICON[property?.type ?? ""] ?? Home;
@@ -496,7 +496,7 @@ export default function PropertyDetail() {
 
   const handleShare = async () => {
     const url  = window.location.href;
-    const text = `Check out this property on Orakzai Properties: ${property?.title}`;
+    const text = `Check out this property on Orax Properties: ${property?.title}`;
     if (navigator.share) {
       try { await navigator.share({ title: property?.title, text, url }); } catch {}
     } else {
@@ -652,7 +652,7 @@ export default function PropertyDetail() {
 
             <section className="rounded-2xl border border-[#252b34] bg-[#12161c] p-4">
               <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-semibold text-white">Verified operator</h2><span className="text-xs font-semibold text-[#f0b90b]">{ownerRating.toFixed(1)} / 5.0</span></div>
-              <div className="flex items-center gap-3 rounded-lg border border-[#252b34] bg-[#0f1318] p-3"><div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#f0b90b]/25 bg-[#f0b90b]/10 text-lg font-bold text-[#f0b90b]">{((property.owner_name ?? property.ownerName) ?? "O")[0].toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-white">{property.owner_name ?? property.ownerName ?? "Orakzai Agent"}</p><p className="mt-0.5 text-[11px] text-[#697585]">Identity verified · response under 1 hour</p></div></div>
+              <div className="flex items-center gap-3 rounded-lg border border-[#252b34] bg-[#0f1318] p-3"><div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#f0b90b]/25 bg-[#f0b90b]/10 text-lg font-bold text-[#f0b90b]">{((property.owner_name ?? property.ownerName) ?? "O")[0].toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-white">{property.owner_name ?? property.ownerName ?? "Orax Agent"}</p><p className="mt-0.5 text-[11px] text-[#697585]">Identity verified · response under 1 hour</p></div></div>
               <div className="mt-2 grid grid-cols-3 gap-2"><button onClick={handleDirectChat} className="rounded-lg border border-[#39424e] bg-[#1b222b] py-2 text-[11px] font-semibold text-white"><MessageCircle className="mx-auto mb-1 h-3.5 w-3.5 text-[#f0b90b]" />Chat</button><a href={`tel:${property.owner_phone ?? property.ownerPhone ?? ""}`} className="rounded-lg border border-[#39424e] bg-[#1b222b] py-2 text-center text-[11px] font-semibold text-white"><Phone className="mx-auto mb-1 h-3.5 w-3.5 text-[#f0b90b]" />Call</a><button onClick={() => setActionSheet("tour")} className="rounded-lg border border-[#39424e] bg-[#1b222b] py-2 text-[11px] font-semibold text-white"><CalendarDays className="mx-auto mb-1 h-3.5 w-3.5 text-[#f0b90b]" />Tour</button></div>
             </section>
 

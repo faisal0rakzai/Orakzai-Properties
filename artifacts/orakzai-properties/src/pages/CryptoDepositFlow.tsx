@@ -720,7 +720,7 @@ function Step2ChooseNetwork({ open, coin, onBack, onSelect }: {
               <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                 <AlertCircle size={13} color={D.dim} style={{ flexShrink: 0, marginTop: 1 }} />
                 <span style={{ fontSize: 11, color: D.dim, lineHeight: 1.55 }}>
-                  Please note that only supported networks on OkzByte platform are shown, if you deposit via another network your assets may be lost.
+                  Please note that only supported networks on Orax platform are shown, if you deposit via another network your assets may be lost.
                 </span>
               </div>
             </div>
@@ -882,7 +882,7 @@ function DepositDetailScreen({ item, address, onBack }: { item: HistoryItem; add
             <span style={{ fontSize: 15, fontWeight: 600, color: "#0ECB81" }}>Completed</span>
           </div>
           <div style={{ fontSize: 12, color: D.dim, lineHeight: 1.6, maxWidth: 290, margin: "0 auto" }}>
-            Crypto has arrived in your OkzByte account. View your spot account balance for more details.
+            Crypto has arrived in your Orax account. View your spot account balance for more details.
           </div>
         </div>
 
@@ -929,11 +929,11 @@ function DepositDetailScreen({ item, address, onBack }: { item: HistoryItem; add
 /* ─── Deposit FAQ / User Guidance Screen ─────────────────────────────────────── */
 const FAQ_ITEMS = [
   {
-    q: "How to deposit/withdraw cryptocurrency on the OkzByte app?",
-    a: "Open the OkzByte app, tap 'Add Funds' from the Wallet screen, select 'Deposit Asset', choose your coin and network, then copy or scan the deposit address. For withdrawals, tap 'Withdraw', enter the destination address and amount, and confirm.",
+    q: "How to deposit/withdraw cryptocurrency on the Orax app?",
+    a: "Open the Orax app, tap 'Add Funds' from the Wallet screen, select 'Deposit Asset', choose your coin and network, then copy or scan the deposit address. For withdrawals, tap 'Withdraw', enter the destination address and amount, and confirm.",
   },
   {
-    q: "How to deposit/withdraw cryptocurrency on the OkzByte website?",
+    q: "How to deposit/withdraw cryptocurrency on the Orax website?",
     a: "Log in at okzbyte.com, navigate to Wallet → Deposit, select your asset and network, then send funds to the displayed address. For withdrawals, go to Wallet → Withdraw, enter your destination address, amount, and submit.",
   },
   {
@@ -944,11 +944,11 @@ const FAQ_ITEMS = [
 
 const TUTORIAL_ITEMS = [
   {
-    q: "How to deposit crypto on the OkzByte app?",
+    q: "How to deposit crypto on the Orax app?",
     a: "1. Tap 'Add Funds' → 'Deposit Asset'. 2. Search and select your coin (e.g. USDT). 3. Choose a network (e.g. BEP20). 4. Copy the address or scan the QR. 5. Send from your external wallet. 6. Wait for network confirmations.",
   },
   {
-    q: "How to withdraw crypto on the OkzByte app?",
+    q: "How to withdraw crypto on the Orax app?",
     a: "1. Tap 'Withdraw' from the Wallet. 2. Select the coin and network. 3. Paste the destination address. 4. Enter the amount. 5. Review the fee and confirm. 6. Approve via 2FA if enabled.",
   },
 ];
@@ -1032,7 +1032,7 @@ function DepositFAQScreen({ onBack }: { onBack: () => void }) {
         {/* Main heading */}
         <div style={{ marginBottom: 6 }}>
           <h2 style={{ fontSize: 17, fontWeight: 800, color: D.fg, margin: 0, lineHeight: 1.4 }}>
-            How to Deposit/Withdraw Cryptocurrency on OkzByte?
+            How to Deposit/Withdraw Cryptocurrency on Orax?
           </h2>
         </div>
         <div style={{ marginBottom: 20, display: "flex", flexDirection: "column", gap: 2 }}>

@@ -115,7 +115,7 @@ export default function RealChatRoom() {
     const { data, error: createError } = await supabase.from("chat_threads").insert({
       participant_a: currentUserId,
       participant_b: requestedLawyer.id,
-      participant_a_name: user?.fullName || user?.primaryEmailAddress?.emailAddress || "OkzByte user",
+      participant_a_name: user?.fullName || user?.primaryEmailAddress?.emailAddress || "Orax user",
       participant_b_name: requestedLawyer.name,
       subject: `Property legal consultation · ${requestedLawyer.name}`,
       context: { lawyer_id: requestedLawyer.id, source: requestedLawyer.source, kind: "property_lawyer_consultation" },

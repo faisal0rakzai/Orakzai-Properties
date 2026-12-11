@@ -78,7 +78,7 @@ function SectionHeader({ title, sub, onRefresh }: { title: string; sub?: string;
     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 22 }}>
       <div>
         <div style={{ fontSize: 9, color: G, textTransform: "uppercase", letterSpacing: "0.14em", fontWeight: 700, marginBottom: 4 }}>
-          Orakzai Properties · Admin
+          Orax Properties · Admin
         </div>
         <h2 style={{ fontSize: 20, fontWeight: 800, color: "#fff", margin: 0, letterSpacing: "-0.02em" }}>{title}</h2>
         {sub && <p style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", marginTop: 4, marginBottom: 0 }}>{sub}</p>}
@@ -958,7 +958,7 @@ export default function AdminPanel() {
                   <Crown size={14} color={G} />
                 </div>
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 800, color: G }}>Orakzai</div>
+                  <div style={{ fontSize: 12, fontWeight: 800, color: G }}>Orax</div>
                   <div style={{ fontSize: 9, color: "rgba(255,255,255,0.25)", textTransform: "uppercase", letterSpacing: "0.09em" }}>Admin Console</div>
                 </div>
               </div>
@@ -1016,7 +1016,7 @@ export default function AdminPanel() {
               <div style={{ fontSize: 12, fontWeight: 700, color: "#fff" }}>
                 {NAV.find(n => n.id === active)?.label ?? "Dashboard"}
               </div>
-              <div style={{ fontSize: 9, color: "rgba(255,255,255,0.2)" }}>Orakzai Properties · Admin</div>
+              <div style={{ fontSize: 9, color: "rgba(255,255,255,0.2)" }}>Orax Properties · Admin</div>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>

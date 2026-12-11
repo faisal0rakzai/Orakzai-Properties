@@ -74,14 +74,14 @@ const ALLOCATION = [
 const ASSETS = [
   {name:"USDT",  sub:"Tether USD",         icon:"₮", logo:"/tokens/logo-usdt.svg",    color:T.green,  bg:"rgba(16,185,129,0.1)",   bal:4250.80, unit:"USDT", pkr:1181972,  chg:+0.02, spark:[4240,4242,4248,4250,4249,4251]},
   {name:"USDC",  sub:"USD Coin",           icon:"$", logo:"/tokens/logo-usdc.svg",    color:T.cyan,   bg:"rgba(34,211,238,0.1)",   bal:1980.50, unit:"USDC", pkr:550699,   chg:-0.01, spark:[1982,1980,1979,1981,1980,1980]},
-  {name:"OKBOND",sub:"Orakzai Bond Token", icon:"◈", logo:"/tokens/token-okbond-official.png", color:T.gold,   bg:"rgba(201,168,76,0.1)",   bal:2250.00, unit:"OKB",  pkr:5625000,  chg:+2.34, spark:[80,83,85,87,86,88]},
+  {name:"OKBOND",sub:"Orax Bond Token", icon:"◈", logo:"/tokens/token-okbond-official.png", color:T.gold,   bg:"rgba(201,168,76,0.1)",   bal:2250.00, unit:"OKB",  pkr:5625000,  chg:+2.34, spark:[80,83,85,87,86,88]},
   {name:"PKR",   sub:"Pakistani Rupee",    icon:"₨", logo:"/tokens/logo-pkr.svg",     color:T.dimMid, bg:"rgba(107,117,145,0.1)",  bal:4790000, unit:"PKR",  pkr:4790000,  chg:0,     spark:[4790000,4790000,4790000,4790000,4790000,4790000]},
   {name:"Shares",sub:"Property Shares",    icon:"🏢", logo:"/tokens/logo-shares.svg", color:T.purple, bg:"rgba(139,92,246,0.1)",   bal:320,     unit:"SHR",  pkr:2560000,  chg:+3.21, spark:[300,305,310,315,318,320]},
 ];
 
 const PROPERTIES = [
   {
-    name:"Orakzai Heights",  loc:"DHA Phase 6, Lahore",
+    name:"Orax Heights",  loc:"DHA Phase 6, Lahore",
     own:35, value:"PKR 8.75M", roi:12.45, badge:"Sovereign",
     img:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80",
     status:"Active", yield:"PKR 125,000/mo",
@@ -101,8 +101,8 @@ const PROPERTIES = [
 ];
 
 const PAYOUTS = [
-  {name:"Orakzai Heights",     date:"30 Jun 2025", amount:"+PKR 125,000", color:T.green},
-  {name:"Orakzai Ocean Tower", date:"05 Jul 2025", amount:"+PKR 145,750", color:T.green},
+  {name:"Orax Heights",     date:"30 Jun 2025", amount:"+PKR 125,000", color:T.green},
+  {name:"Orax Ocean Tower", date:"05 Jul 2025", amount:"+PKR 145,750", color:T.green},
   {name:"Business Hub",        date:"10 Jul 2025", amount:"+PKR 75,000",  color:T.green},
 ];
 
@@ -293,7 +293,7 @@ function DepositModal({ open, onClose, onDone }: { open: boolean; onClose: () =>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 22 }}>
           <div>
             <div style={{ fontSize: 18, fontWeight: 800, color: T.fg }}>Deposit Funds</div>
-            <div style={{ fontSize: 12, color: T.dim, marginTop: 2 }}>Add to your Orakzai wallet</div>
+            <div style={{ fontSize: 12, color: T.dim, marginTop: 2 }}>Add to your Orax wallet</div>
           </div>
           <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: T.dim, padding: 4 }}>
             <X size={20} />
@@ -461,7 +461,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
       }}>
         {!collapsed && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .1 }}>
-            <div style={{ fontSize: 13, fontWeight: 900, color: T.fg, letterSpacing: "0.04em" }}>ORAKZAI</div>
+            <div style={{ fontSize: 13, fontWeight: 900, color: T.fg, letterSpacing: "0.04em" }}>ORAX</div>
             <div style={{ fontSize: 9, color: T.gold, letterSpacing: "0.12em", marginTop: 1 }}>PROPERTIES</div>
           </motion.div>
         )}
@@ -705,13 +705,13 @@ const DEPOSIT_METHODS = [
   {
     icon: ArrowDownToLine,
     title: "Deposit Asset",
-    subtitle: "Deposit Crypto or Tokenized Assets from other exchanges/wallets to OkzByte",
+    subtitle: "Deposit Crypto or Tokenized Assets from other exchanges/wallets to Orax",
     action: "deposit-asset",
   },
   {
     icon: Send,
-    title: "Receive via OkzByte Pay",
-    subtitle: "Receive crypto instantly from other OkzByte users using your OkzByte UID / QR Code",
+    title: "Receive via Orax Pay",
+    subtitle: "Receive crypto instantly from other Orax users using your Orax UID / QR Code",
     action: "okzbyte-pay",
   },
   {
@@ -726,13 +726,13 @@ function SelectDepositMethodModal({
   open,
   onClose,
   onSelectDepositAsset,
-  onSelectOkzBytePay,
+  onSelectOraxPay,
   onSelectP2P,
 }: {
   open: boolean;
   onClose: () => void;
   onSelectDepositAsset: () => void;
-  onSelectOkzBytePay: () => void;
+  onSelectOraxPay: () => void;
   onSelectP2P: () => void;
 }) {
   return (
@@ -801,7 +801,7 @@ function SelectDepositMethodModal({
                       onSelectDepositAsset();
                     } else if (action === "okzbyte-pay") {
                       onClose();
-                      onSelectOkzBytePay();
+                      onSelectOraxPay();
                     } else if (action === "p2p") {
                       onClose();
                       onSelectP2P();
@@ -862,14 +862,14 @@ function SelectDepositMethodModal({
 const WITHDRAW_METHODS = [
   {
     icon: Send,
-    title: "Send to OkzByte users",
-    subtitle: "OkzByte internal transfer, send via Email/Phone/UID",
+    title: "Send to Orax users",
+    subtitle: "Orax internal transfer, send via Email/Phone/UID",
     action: "internal",
   },
   {
     icon: Upload,
     title: "Withdraw Asset",
-    subtitle: "Withdraw Crypto/Tokens from OkzByte to other exchanges/wallets",
+    subtitle: "Withdraw Crypto/Tokens from Orax to other exchanges/wallets",
     action: "on-chain",
   },
   {
@@ -1300,7 +1300,7 @@ function Dashboard({ wallet, onReload }: { wallet: WalletState; onReload: () => 
     const isTransfer = t.type === "transfer";
     const status = isWithdrawal ? (t.status || "Pending") : "Completed";
     const asset = t.currency || t.asset || t.ticker || (t.amount || "").toString().split(" ").pop() || "Asset";
-    const network = t.network || (isTransfer ? "OkzByte Internal Ledger" : isDeposit ? "Wallet Deposit" : "BNB Smart Chain (BEP20)");
+    const network = t.network || (isTransfer ? "Orax Internal Ledger" : isDeposit ? "Wallet Deposit" : "BNB Smart Chain (BEP20)");
     const txHash = t.txid || t.id || `LEDGER-${index + 1}-${asset}`;
     const timestamp = t.time ? new Date(t.time).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : `${t.date || "10 Aug 2026"}, 03:09 PM`;
     const category = isWithdrawal ? "Withdrawals" : isDeposit ? (t.sub?.toLowerCase().includes("yield") ? "Real Estate Yield" : "Deposits") : isTransfer ? "Internal Transfers" : "Deposits";
@@ -1412,7 +1412,7 @@ function Dashboard({ wallet, onReload }: { wallet: WalletState; onReload: () => 
 
                 <SectionHeader title="Yield & Staking Vaults" badge={<span style={{ fontSize: 9, color: T.gold, background: T.goldFaint, border: `1px solid ${T.borderHov}`, borderRadius: 20, padding: "2px 7px" }}>Accruing</span>} />
                 <ListCard>
-                  <div style={{ padding: 15, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}><div><div style={{ color: T.fg, fontSize: 13, fontWeight: 800 }}>RWA Staking Yield</div><div style={{ color: T.dim, fontSize: 10, marginTop: 4 }}>Orakzai Bond vault · quarterly distribution</div></div><div style={{ textAlign: "right" }}><div style={{ color: T.green, fontSize: 13, fontWeight: 900 }}>+12.45% APY</div><button onClick={() => setLocation("/staking")} style={{ marginTop: 5, color: T.gold, background: "none", border: 0, fontSize: 10, fontWeight: 800, cursor: "pointer" }}>Open vault <ChevronRight size={10} /></button></div></div>
+                  <div style={{ padding: 15, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}><div><div style={{ color: T.fg, fontSize: 13, fontWeight: 800 }}>RWA Staking Yield</div><div style={{ color: T.dim, fontSize: 10, marginTop: 4 }}>Orax Bond vault · quarterly distribution</div></div><div style={{ textAlign: "right" }}><div style={{ color: T.green, fontSize: 13, fontWeight: 900 }}>+12.45% APY</div><button onClick={() => setLocation("/staking")} style={{ marginTop: 5, color: T.gold, background: "none", border: 0, fontSize: 10, fontWeight: 800, cursor: "pointer" }}>Open vault <ChevronRight size={10} /></button></div></div>
                 </ListCard>
 
                 <SectionHeader title="Fiat / Cash" badge={<span style={{ fontSize: 9, color: T.cyan, background: `${T.cyan}12`, border: `1px solid ${T.cyan}30`, borderRadius: 20, padding: "2px 7px" }}>Available</span>} />
@@ -1569,7 +1569,7 @@ function Dashboard({ wallet, onReload }: { wallet: WalletState; onReload: () => 
         open={isDepositModalOpen}
         onClose={() => setIsDepositModalOpen(false)}
         onSelectDepositAsset={() => { setIsDepositModalOpen(false); setSDF(true); }}
-        onSelectOkzBytePay={() => { setIsDepositModalOpen(false); setLocation("/wallet/okzbyte-pay"); }}
+        onSelectOraxPay={() => { setIsDepositModalOpen(false); setLocation("/wallet/okzbyte-pay"); }}
         onSelectP2P={() => { setIsDepositModalOpen(false); setLocation("/p2p"); }}
       />
 

@@ -143,7 +143,7 @@ export function createWallet(): WalletState {
   saveWallet(w);
   // Seed a welcome deposit
   const txns = getTxns();
-  txns.unshift({ id: uid(), type: "deposit", currency: "USDT", amount: 500, note: "Welcome bonus — Orakzai Properties", time: new Date().toISOString() });
+  txns.unshift({ id: uid(), type: "deposit", currency: "USDT", amount: 500, note: "Welcome bonus — Orax Properties", time: new Date().toISOString() });
   txns.unshift({ id: uid(), type: "deposit", currency: "OKBOND", amount: 250, note: "Welcome OKBOND allocation", time: new Date().toISOString() });
   txns.unshift({ id: uid(), type: "deposit", currency: "PKR", amount: 100000, note: "Welcome bonus — PKR balance", time: new Date().toISOString() });
   saveTxns(txns);

@@ -129,11 +129,11 @@ const NETWORKS: Record<string, NetworkOption[]> = {
     { id: "polygon", name: "Polygon", shortName: "Polygon", eta: "2–5 min", fee: 0.2 },
   ],
   PKR: [{ id: "bank", name: "Bank Transfer", shortName: "PKR", eta: "1–2 business days", fee: 0 }],
-  OKBOND: [{ id: "okzbyte", name: "OkzByte Network", shortName: "OKBOND", eta: "Under 1 min", fee: 0 }],
+  OKBOND: [{ id: "okzbyte", name: "Orax Network", shortName: "OKBOND", eta: "Under 1 min", fee: 0 }],
 };
 
 function getNetworks(symbol: string): NetworkOption[] {
-  return NETWORKS[symbol] ?? [{ id: "okzbyte", name: "OkzByte Network", shortName: "OKZ", eta: "Under 1 min", fee: 0 }];
+  return NETWORKS[symbol] ?? [{ id: "okzbyte", name: "Orax Network", shortName: "OKZ", eta: "Under 1 min", fee: 0 }];
 }
 
 function maskEmail(email: string | null | undefined): string {
@@ -560,19 +560,19 @@ function VerificationSheet({
       <button type="button" disabled={!isValid} onClick={onConfirm} style={{ width: "100%", height: 54, marginTop: 22, border: 0, borderRadius: 27, background: isValid ? `linear-gradient(135deg, ${D.gold}, #E3C36A)` : "#262830", color: isValid ? "#17120A" : "#737680", fontSize: 15, fontWeight: 850, cursor: isValid ? "pointer" : "not-allowed" }}>
         Verify and submit preview
       </button>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 16, color: D.dim, fontSize: 12 }}><ShieldCheck size={14} /> Protected by OkzByte security checks</div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 16, color: D.dim, fontSize: 12 }}><ShieldCheck size={14} /> Protected by Orax security checks</div>
     </Sheet>
   );
 }
 
 const WITHDRAW_FAQ_ITEMS = [
   {
-    question: "How to deposit/withdraw cryptocurrency on the OkzByte app?",
-    answer: "Open the OkzByte app, tap Assets from the bottom navigation, then choose Withdraw. Select your token, withdrawal method, address, network, and amount before confirming.",
+    question: "How to deposit/withdraw cryptocurrency on the Orax app?",
+    answer: "Open the Orax app, tap Assets from the bottom navigation, then choose Withdraw. Select your token, withdrawal method, address, network, and amount before confirming.",
   },
   {
     question: "How to choose a network? (BEP20 vs TRC20 vs Polygon)",
-    answer: "Always select the same network on OkzByte and the receiving wallet. BEP20, TRC20, and Polygon have different addresses, fees, and confirmation times.",
+    answer: "Always select the same network on Orax and the receiving wallet. BEP20, TRC20, and Polygon have different addresses, fees, and confirmation times.",
   },
 ];
 
@@ -656,7 +656,7 @@ function WithdrawFAQScreen({
 
       <div style={{ flex: 1, overflowY: "auto", padding: "20px 16px 34px" }}>
         <h2 style={{ margin: "0 0 6px", color: D.fg, fontSize: 18, lineHeight: 1.35, fontWeight: 850 }}>
-          How to Deposit/Withdraw Cryptocurrency on OkzByte?
+          How to Deposit/Withdraw Cryptocurrency on Orax?
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 2, marginBottom: 20 }}>
           <span style={{ color: D.dim, fontSize: 11 }}>Published on 2026-08-10 13:15</span>
@@ -692,7 +692,7 @@ function WithdrawFAQScreen({
             onClick={() => setOpenTutorial(!openTutorial)}
             style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "14px", border: 0, background: "transparent", color: D.fg, textAlign: "left", cursor: "pointer" }}
           >
-            <span style={{ flex: 1, fontSize: 13, lineHeight: 1.45 }}>How to withdraw crypto on the OkzByte app?</span>
+            <span style={{ flex: 1, fontSize: 13, lineHeight: 1.45 }}>How to withdraw crypto on the Orax app?</span>
             <ChevronDown size={16} color={D.dim} style={{ flexShrink: 0, transform: openTutorial ? "rotate(180deg)" : undefined, transition: "transform 0.2s" }} />
           </button>
           {openTutorial && (
@@ -818,7 +818,7 @@ function WithdrawalStatus({
       <div style={{ maxWidth: 560, margin: "0 auto" }}>
         <header style={{ display: "flex", alignItems: "center", gap: 13 }}>
           <div style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: 13, background: "rgba(201,168,76,0.15)", color: D.gold }}><ShieldCheck size={23} /></div>
-          <div><div style={{ color: D.gold, fontSize: 11, fontWeight: 800, letterSpacing: 1.8, textTransform: "uppercase" }}>OkzByte secure transfer</div><h1 style={{ margin: "4px 0 0", fontSize: 22 }}>Withdrawal status</h1></div>
+          <div><div style={{ color: D.gold, fontSize: 11, fontWeight: 800, letterSpacing: 1.8, textTransform: "uppercase" }}>Orax secure transfer</div><h1 style={{ margin: "4px 0 0", fontSize: 22 }}>Withdrawal status</h1></div>
         </header>
         <div style={{ marginTop: 28, padding: 18, borderRadius: 18, background: D.panel, border: `1px solid ${D.border}` }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start" }}>
@@ -840,7 +840,7 @@ function WithdrawalStatus({
                 <div style={{ position: "absolute", left: -52, top: 0, width: 36, height: 36, display: "grid", placeItems: "center", borderRadius: "50%", background: complete || active ? D.gold : "#252730", color: complete || active ? "#17120A" : D.dim, boxShadow: active ? `0 0 0 7px rgba(201,168,76,0.12)` : "none" }}>{complete ? <Check size={18} strokeWidth={3} /> : active ? <Clock3 size={18} /> : <span style={{ fontSize: 13, fontWeight: 800 }}>{index + 1}</span>}</div>
                 <div style={{ color: active || complete ? D.fg : D.dim, fontWeight: active ? 800 : 650, fontSize: 15 }}>{label}</div>
                 <div style={{ marginTop: 6, color: D.dim, fontSize: 12, lineHeight: 1.5 }}>
-                  {index === 0 && (active ? `Your request is secured. Cancellation available for ${seconds}s.` : "Request accepted by OkzByte security.")}
+                  {index === 0 && (active ? `Your request is secured. Cancellation available for ${seconds}s.` : "Request accepted by Orax security.")}
                   {index === 1 && (active ? "The network and destination are being verified." : "Network processing will begin after the cancellation window.")}
                   {index === 2 && (active ? "Funds have been released to the destination address." : "Final confirmation pending.")}
                 </div>
@@ -1058,7 +1058,7 @@ function WithdrawForm({
           <FileText size={20} />
           <button
             type="button"
-            aria-label="How to withdraw on OkzByte"
+            aria-label="How to withdraw on Orax"
             onClick={() => setShowFAQ(true)}
             style={{ display: "grid", placeItems: "center", width: 28, height: 28, padding: 0, border: "1px solid currentColor", borderRadius: "50%", background: "transparent", color: D.fg, cursor: "pointer" }}
           >
@@ -1183,7 +1183,7 @@ function WithdrawForm({
             <ol style={{ margin: 0, paddingLeft: 18, color: D.dim, fontSize: 12, lineHeight: 1.7 }}>
               <li>Minimum withdrawal amount depends on the selected network.</li>
               <li>Always confirm that the address and network match.</li>
-              <li>Withdrawals to OkzByte platform addresses may be credited quickly.</li>
+              <li>Withdrawals to Orax platform addresses may be credited quickly.</li>
               <li>Do not withdraw to crowdfunding or unsupported contract addresses.</li>
               <li>Do not trade with high-risk assets.</li>
             </ol>

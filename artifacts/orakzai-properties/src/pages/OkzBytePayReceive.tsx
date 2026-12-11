@@ -1,5 +1,5 @@
 /**
- * OkzBytePayReceive — "Receive via OkzByte Pay" screen
+ * OraxPayReceive — "Receive via Orax Pay" screen
  * Triggered from the Add Funds → Select Deposit Method modal.
  * Mirrors the Bybit Pay "Receive" UI (dark theme, QR card, utility cards).
  */
@@ -75,7 +75,7 @@ function QRCode({ data, logoSrc, size = 200 }: {
       )}
       <img
         src={qrUrl}
-        alt="OkzByte Pay QR Code"
+        alt="Orax Pay QR Code"
         width={size}
         height={size}
         style={{ display: "block", borderRadius: 6, opacity: loaded ? 1 : 0, transition: "opacity .3s" }}
@@ -95,7 +95,7 @@ function QRCode({ data, logoSrc, size = 200 }: {
         flexShrink: 0,
       }}>
         {logoSrc ? (
-          <img src={logoSrc} alt="OkzByte" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <img src={logoSrc} alt="Orax" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
           <span style={{ fontSize: 17, fontWeight: 900, color: D.gold, letterSpacing: "-0.03em" }}>O</span>
         )}
@@ -282,13 +282,13 @@ function buildShareText(
     : baseLink;
 
   return (
-    `👇 *OkzByte Pay - Payment Request*\n\n` +
-    `Hey! I am requesting a transfer via OkzByte Pay.\n\n` +
+    `👇 *Orax Pay - Payment Request*\n\n` +
+    `Hey! I am requesting a transfer via Orax Pay.\n\n` +
     `👤 *Recipient:* ${maskedEmail}\n` +
-    `🆔 *OkzByte UID:* ${uid}\n` +
+    `🆔 *Orax UID:* ${uid}\n` +
     `💰 *Requested Amount:* ${amount}${coin ? ` ${coin}` : ""}\n\n` +
     `🔗 *Pay directly via link:*\n${link}\n\n` +
-    `⚡ _Zero fees • Instant internal settlement on OkzByte Exchange_`
+    `⚡ _Zero fees • Instant internal settlement on Orax Exchange_`
   );
 }
 
@@ -330,7 +330,7 @@ function ShareToModal({
   const handleMore = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: "OkzByte Pay Request", text: shareText, url: shareLink });
+        await navigator.share({ title: "Orax Pay Request", text: shareText, url: shareLink });
       } catch {}
     } else {
       handleCopy();
@@ -483,7 +483,7 @@ function ShareToModal({
                     fontSize: 12, fontWeight: 600, color: "#9AA2B8",
                     margin: "0 0 14px", textAlign: "center", letterSpacing: "0.01em",
                   }}>
-                    Scan with the OkzByte App to pay
+                    Scan with the Orax App to pay
                   </p>
 
                   {/* QR code */}
@@ -494,7 +494,7 @@ function ShareToModal({
                   }}>
                     <img
                       src={posterQrUrl}
-                      alt="OkzByte Pay QR"
+                      alt="Orax Pay QR"
                       width={160}
                       height={160}
                       style={{ display: "block", borderRadius: 6 }}
@@ -509,7 +509,7 @@ function ShareToModal({
                       boxShadow: "0 2px 12px rgba(0,0,0,0.5)",
                     }}>
                       {logoSrc ? (
-                        <img src={logoSrc} alt="OkzByte" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
+                        <img src={logoSrc} alt="Orax" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
                       ) : (
                         <span style={{ fontSize: 13, fontWeight: 900, color: "#C9A84C" }}>O</span>
                       )}
@@ -535,7 +535,7 @@ function ShareToModal({
                     fontSize: 13, fontWeight: 800, color: "#0B0E11",
                     letterSpacing: "0.01em", marginBottom: 3,
                   }}>
-                    Instant RWA &amp; Crypto Payments with OkzByte
+                    Instant RWA &amp; Crypto Payments with Orax
                   </div>
                   <div style={{ fontSize: 10, fontWeight: 600, color: "rgba(11,14,17,0.65)", letterSpacing: "0.01em" }}>
                     Unlock the future of Web3 finance today!
@@ -628,7 +628,7 @@ function ShareToModal({
 }
 
 /* ─── Main Component ─────────────────────────────────────────────────────────── */
-export default function OkzBytePayReceive() {
+export default function OraxPayReceive() {
   const [, setLocation] = useLocation();
   const { user } = useUser();
 
@@ -646,7 +646,7 @@ export default function OkzBytePayReceive() {
   const [requestLabel,    setRequestLabel]    = useState<string | null>(null);
 
   const BASE = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
-  const logoSrc = `${BASE}/okzbyte-icon.png`;
+  const logoSrc = `${BASE}/orax-logo.png`;
   const qrRef = useRef<HTMLDivElement>(null);
 
   /* ── Handlers ── */
@@ -708,7 +708,7 @@ export default function OkzBytePayReceive() {
         {/* Title */}
         <div style={{ textAlign: "center" }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: D.fg, letterSpacing: "-0.01em" }}>
-            Receive (OkzByte Pay)
+            Receive (Orax Pay)
           </div>
         </div>
 
@@ -774,7 +774,7 @@ export default function OkzBytePayReceive() {
               <span style={{ fontSize: 13, fontWeight: 700, color: D.fg }}>
                 {profile.okzbyteUid}
               </span>
-              <span style={{ fontSize: 10, color: D.dim }}>(OkzByte UID)</span>
+              <span style={{ fontSize: 10, color: D.dim }}>(Orax UID)</span>
               <CopyButton text={profile.okzbyteUid} />
             </div>
           </div>
@@ -885,7 +885,7 @@ export default function OkzBytePayReceive() {
 
         </motion.div>
 
-        {/* ── Visit OkzByte Pay Portal link ── */}
+        {/* ── Visit Orax Pay Portal link ── */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -903,7 +903,7 @@ export default function OkzBytePayReceive() {
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = D.dim; }}
           >
             <Globe size={15} />
-            Visit OkzByte Pay Portal
+            Visit Orax Pay Portal
           </motion.button>
         </motion.div>
       </div>

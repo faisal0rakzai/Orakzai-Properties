@@ -37,7 +37,7 @@ export const ASSET_DEFS: Record<string, {
   "CSC/USDT":  { ticker:"CSC",   name:"Capital Smart City",    basePrice:0.00001850, change:+1.24, high:0.00001910, low:0.00001800, vol:1920, logo:"tokens/token-csc.jpg" },
   "DHA9/USDT": { ticker:"DHA9",  name:"DHA Phase 9 Plot",      basePrice:0.00008420, change:+2.78, high:0.00008700, low:0.00008100, vol:8400 },
   "GBR/USDT":  { ticker:"GBR",   name:"Gulberg Residencia",    basePrice:0.00003210, change:-0.54, high:0.00003300, low:0.00003100, vol:1800, logo:"tokens/token-gbr.png" },
-  "OKBOND/USDT":  { ticker:"OKBOND", name:"Orakzai Bond",        basePrice:0.00028800, change:+0.94, high:0.00029500, low:0.00028000, vol:2700, logo:"tokens/token-obk.png" },
+  "OKBOND/USDT":  { ticker:"OKBOND", name:"Orax Bond",        basePrice:0.00028800, change:+0.94, high:0.00029500, low:0.00028000, vol:2700, logo:"tokens/token-obk.png" },
   "BTI/USDT":  { ticker:"BTI",   name:"Bahria Town Islamabad", basePrice:0.00006540, change:+1.62, high:0.00006800, low:0.00006200, vol:4100 },
 };
 
@@ -47,7 +47,7 @@ export const SEED_LISTINGS = [
   { id:"L2", pair:"CSC/USDT",  title:"Capital Smart City — 10 Marla Res.",  price:"PKR 48L",  roi:"9.8% APR"  },
   { id:"L3", pair:"DHA9/USDT", title:"DHA Ph-9 — Commercial 4 Marla",       price:"PKR 120L", roi:"15.2% APR" },
   { id:"L4", pair:"GBR/USDT",  title:"Gulberg Residencia — Farmhouse 2K",   price:"PKR 72L",  roi:"8.5% APR"  },
-  { id:"L5", pair:"OKBOND/USDT",  title:"Orakzai Bond — Sovereign Tier",     price:"PKR 8.8L", roi:"11.0% APR" },
+  { id:"L5", pair:"OKBOND/USDT",  title:"Orax Bond — Sovereign Tier",     price:"PKR 8.8L", roi:"11.0% APR" },
   { id:"L6", pair:"BTI/USDT",  title:"Bahria Town ISB — Boulevard Facing",  price:"PKR 95L",  roi:"13.7% APR" },
   { id:"L7", pair:"ASC/USDT",  title:"ASC Phase-1 — Corner Plot",           price:"PKR 18L",  roi:"10.9% APR" },
   { id:"L8", pair:"CSC/USDT",  title:"CSC Executive Block — 7 Marla",       price:"PKR 35L",  roi:"9.1% APR"  },

@@ -2,7 +2,7 @@
  * useProfilePhoto — shared profile-photo resolution for the whole app.
  *
  * Priority: Clerk/Firebase imageUrl → localStorage (after Cloudinary upload)
- *           → default avatar for Orakzai accounts → null
+ *           → default avatar for Orax accounts → null
  *
  * After a successful photo upload anywhere in the app, call
  * `setStoredProfilePhoto(url)` to persist to localStorage AND notify every

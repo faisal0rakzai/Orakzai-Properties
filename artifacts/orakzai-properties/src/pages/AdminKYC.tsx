@@ -344,7 +344,7 @@ export default function AdminKYC() {
         </div>
         <div>
           <div style={{ fontWeight: 800, fontSize: 16, color: FG }}>KYC Management</div>
-          <div style={{ fontSize: 11, color: DIM }}>Orakzai Properties · Admin Panel</div>
+          <div style={{ fontSize: 11, color: DIM }}>Orax Properties · Admin Panel</div>
         </div>
         <button onClick={fetchProfiles} style={{ marginLeft: "auto", width: 34, height: 34, borderRadius: 8, background: "rgba(255,255,255,0.05)", border: `1px solid ${BORD}`, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
           <RefreshCw size={14} color={DIM} />

@@ -18,7 +18,7 @@ type FractionalAsset = { id: string; title: string; location: string; category: 
 const ASSETS: FractionalAsset[] = [
   { id: "gulberg-galleria", title: "10th Floor Commercial Unit – Gulberg Galleria", location: "Gulberg III, Lahore", category: "Commercial Outlets", sharePrice: 5000, totalValue: 50000000, supply: 10000, sold: 6400, roi: "12.8% Expected ROI + Capital Appreciation", dividendPerShare: 120, status: "Monthly Rental Dividends", accent: "#06b6d4" },
   { id: "ocean-tower", title: "Ocean Tower Retail Frontage", location: "Karachi Waterfront", category: "High Rental Yield", sharePrice: 12500, totalValue: 125000000, supply: 10000, sold: 10000, roi: "15.4% Expected ROI", dividendPerShare: 230, status: "Fully Funded", accent: GOLD },
-  { id: "orakzai-heights", title: "Orakzai Heights Residential RWA", location: "Islamabad Capital Territory", category: "High Rental Yield", sharePrice: 10000, totalValue: 80000000, supply: 8000, sold: 5320, roi: "11.6% Expected ROI", dividendPerShare: 155, status: "Monthly Rental Dividends", accent: GREEN },
+  { id: "orakzai-heights", title: "Orax Heights Residential RWA", location: "Islamabad Capital Territory", category: "High Rental Yield", sharePrice: 10000, totalValue: 80000000, supply: 8000, sold: 5320, roi: "11.6% Expected ROI", dividendPerShare: 155, status: "Monthly Rental Dividends", accent: GREEN },
   { id: "dha-secondary", title: "DHA Phase 9 Commercial Shares", location: "Lahore Smart District", category: "Secondary Market Trading", sharePrice: 7500, totalValue: 60000000, supply: 8000, sold: 4120, roi: "9.9% Expected ROI", dividendPerShare: 92, status: "Secondary Market Open", accent: PINK },
 ];
 

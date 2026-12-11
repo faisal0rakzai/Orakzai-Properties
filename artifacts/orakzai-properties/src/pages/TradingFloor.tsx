@@ -584,7 +584,7 @@ export default function TradingFloor() {
 
                 <div className="flex items-start gap-2 text-[9px] text-[#2a4060]">
                   <Shield className="w-3 h-3 text-[#C9A84C] shrink-0 mt-0.5" />
-                  <span>Limit orders · 0.5% fee to Orakzai Treasury · Instant on-match execution</span>
+                  <span>Limit orders · 0.5% fee to Orax Treasury · Instant on-match execution</span>
                 </div>
               </div>
             </div>

@@ -17,13 +17,13 @@ const BORDER_GOLD = "rgba(240,185,11,0.30)";
 const FOUNDER_AVATAR = `${import.meta.env.BASE_URL}avatar-faisal-round.png`;
 
 const CHAIRMAN_QUOTE =
-  "At OkzByte, we listen, care, and improve to innovate and revolutionize the industry by fusing the best of crypto, tokenized assets, and traditional finance for the benefit of our users. Our vision is to empower global seamless trading, and with this, we welcome and appreciate any feedback you have for us to create a faster, safer, and fairer trading environment.";
+  "At Orax, we listen, care, and improve to innovate and revolutionize the industry by fusing the best of crypto, tokenized assets, and traditional finance for the benefit of our users. Our vision is to empower global seamless trading, and with this, we welcome and appreciate any feedback you have for us to create a faster, safer, and fairer trading environment.";
 
-const CHAIRMAN_SIGNATURE = "Faisal Orakzai, Founder & Chairman at OkzByte";
+const CHAIRMAN_SIGNATURE = "Faisal Orax, Founder & Chairman at Orax";
 
 /* ── Mock recent updates shown on the page ─────────────── */
 const RECENT_UPDATES = [
-  { title: "Instant Internal Transfers", desc: "Send tokens to other OkzByte users with zero network fee." },
+  { title: "Instant Internal Transfers", desc: "Send tokens to other Orax users with zero network fee." },
   { title: "Multi-Chain Withdrawals", desc: "Withdraw via BEP20, TRC20 and Polygon (ERC20) networks." },
   { title: "2FA Security Upgrade", desc: "Email + authenticator codes now protect every withdrawal." },
 ];
@@ -76,7 +76,7 @@ export default function Feedback() {
       (stored as unknown[]).push(entry);
       localStorage.setItem("okzbyte_feedback", JSON.stringify(stored));
       setSubmitted(true);
-      toast({ title: "Thank you for your feedback!", description: "Your voice helps OkzByte improve." });
+      toast({ title: "Thank you for your feedback!", description: "Your voice helps Orax improve." });
     } finally {
       setSubmitting(false);
     }
@@ -150,7 +150,7 @@ export default function Feedback() {
             <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
               <MessageSquareQuote size={20} color={GOLD} style={{ flexShrink: 0, marginTop: 2 }} />
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "#C8CFD9" }}>
-                Have an idea to bring <strong style={{ color: "#FFFFFF" }}>OkzByte</strong> to the next level? We're always looking for ways to improve and your feedback is invaluable. Tell us what you think, we can't wait to hear from you!
+                Have an idea to bring <strong style={{ color: "#FFFFFF" }}>Orax</strong> to the next level? We're always looking for ways to improve and your feedback is invaluable. Tell us what you think, we can't wait to hear from you!
               </p>
             </div>
           </motion.div>
@@ -162,7 +162,7 @@ export default function Feedback() {
           style={{ marginTop: 26 }}
         >
           <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "#EAECEF", lineHeight: 1.45 }}>
-            How likely are you to recommend OkzByte to your friends or colleagues? <span style={{ color: "#f87171" }}>*</span>
+            How likely are you to recommend Orax to your friends or colleagues? <span style={{ color: "#f87171" }}>*</span>
           </h2>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12 }}>
@@ -205,7 +205,7 @@ export default function Feedback() {
           style={{ marginTop: 26 }}
         >
           <label style={{ fontSize: 13, fontWeight: 700, color: "#9AA3B5", lineHeight: 1.5 }}>
-            Please share the reason for your rating. Tell us what you love about OkzByte or what we can be better at.
+            Please share the reason for your rating. Tell us what you love about Orax or what we can be better at.
           </label>
           <div style={{ marginTop: 10, background: "rgba(255,255,255,0.04)", border: `1px solid ${BORDER}`, borderRadius: 14, padding: 4 }}>
             <textarea
@@ -336,7 +336,7 @@ export default function Feedback() {
             }}>
               <img
                 src={FOUNDER_AVATAR}
-                alt="Muhammad Faisal Orakzai"
+                alt="Muhammad Faisal Orax"
                 style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }}
               />
             </div>

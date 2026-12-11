@@ -45,7 +45,7 @@ const TRADE_ADVANCED: ServiceItem[] = [
 
 const EARN_WEALTH: ServiceItem[] = [
   { icon: Coins,         label: "Staking",         color: "#10b981", bg: "rgba(16,185,129,0.15)",  href: "/staking" },
-  { icon: Star,   label: "OkzByte Wealth",  color: GOLD,      bg: "rgba(201,168,76,0.12)",  href: "/wealth" },
+  { icon: Star,   label: "Orax Wealth",  color: GOLD,      bg: "rgba(201,168,76,0.12)",  href: "/wealth" },
   { icon: Zap,    label: "Airdrop Hub",     color: "#f97316", bg: "rgba(249,115,22,0.15)",  href: "/airdrop-hub" },
 ];
 
@@ -60,7 +60,7 @@ const SUPPORT_COMMUNITY: ServiceItem[] = [
   { icon: Megaphone,      label: "Announcement",        color: "#34d399", bg: "rgba(16,185,129,0.15)",  href: "/announcements" },
   { icon: GraduationCap,  label: "Learn",               color: "#60a5fa", bg: "rgba(59,130,246,0.15)",  href: "/learn" },
   { icon: Globe,          label: "Community",           color: "#c084fc", bg: "rgba(168,85,247,0.15)",  href: "/community" },
-  { icon: Crown,          label: "OkzByte VIP",         color: "#facc15", bg: "rgba(234,179,8,0.15)",   href: "/vip" },
+  { icon: Crown,          label: "Orax VIP",         color: "#facc15", bg: "rgba(234,179,8,0.15)",   href: "/vip" },
   { icon: HelpCircle,     label: "Submit Request",      color: "#fb7185", bg: "rgba(244,63,94,0.15)",   href: "/support/submit-ticket" },
 ];
 

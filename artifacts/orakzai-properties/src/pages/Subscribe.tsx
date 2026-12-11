@@ -189,7 +189,7 @@ export default function Subscribe() {
                 <div className="flex items-center gap-3">
                   <Wallet className={`h-5 w-5 ${hasEnough ? "text-emerald-400" : "text-rose-400"}`} />
                   <div>
-                    <div className="text-white text-sm font-bold">Orakzai Wallet</div>
+                    <div className="text-white text-sm font-bold">Orax Wallet</div>
                     <div className={`text-xs ${hasEnough ? "text-emerald-400" : "text-rose-400"}`}>
                       Balance: {fmtPkr(walletBalance)}
                     </div>
@@ -251,7 +251,7 @@ export default function Subscribe() {
               </button>
 
               <p className="text-center text-[#2a3a50] text-xs">
-                Deducted from your Orakzai Wallet · Cancel anytime · Renews {cycle === "annual" ? "yearly" : "monthly"}
+                Deducted from your Orax Wallet · Cancel anytime · Renews {cycle === "annual" ? "yearly" : "monthly"}
               </p>
             </motion.div>
           )}

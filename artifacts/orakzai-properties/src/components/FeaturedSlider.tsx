@@ -80,7 +80,7 @@ export default function FeaturedSlider() {
                   {/* Verified badge */}
                   <div className="absolute top-2.5 left-2.5 flex items-center gap-1 bg-[#0a1220]/80 border border-[#C9A84C]/40 rounded-full px-2 py-0.5">
                     <ShieldCheck className="h-3 w-3 text-[#C9A84C]" />
-                    <span className="text-[#C9A84C] text-[9px] font-bold tracking-wider">ORAKZAI VERIFIED</span>
+                    <span className="text-[#C9A84C] text-[9px] font-bold tracking-wider">ORAX VERIFIED</span>
                   </div>
 
                   {/* Category */}

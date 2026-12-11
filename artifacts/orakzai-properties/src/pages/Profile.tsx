@@ -498,7 +498,7 @@ export default function Profile() {
     finally { setUploading(false); }
   }, [user]);
 
-  const displayName = user?.fullName ?? user?.firstName ?? "Faisal Orakzai";
+  const displayName = user?.fullName ?? user?.firstName ?? "Faisal Orax";
   const email       = user?.primaryEmailAddress?.emailAddress ?? "faisal@orakzaiproperties.com";
   const initials    = displayName.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2);
 
@@ -597,7 +597,7 @@ export default function Profile() {
             style={{ fontFamily: "'Playfair Display', serif", fontSize: mobile ? 22 : 26, fontWeight: 700, color: T.fg, margin: "0 0 4px", letterSpacing: "-0.02em" }}
           >
             <Show when="signed-in">{displayName}</Show>
-            <Show when="signed-out">Faisal Orakzai</Show>
+            <Show when="signed-out">Faisal Orax</Show>
           </motion.h1>
           <p style={{ fontSize: 13, color: T.dim, margin: "0 0 16px" }}>
             <Show when="signed-in">{email}</Show>
@@ -735,7 +735,7 @@ export default function Profile() {
         </motion.div>
 
         <p style={{ textAlign: "center", fontSize: 10, color: "rgba(255,255,255,0.1)", paddingBottom: 8, marginTop: 8 }}>
-          Orakzai Properties · Private Wealth Platform
+          Orax Properties · Private Wealth Platform
         </p>
       </div>
     </div>

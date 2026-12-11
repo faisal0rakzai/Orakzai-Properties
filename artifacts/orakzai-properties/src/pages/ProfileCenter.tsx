@@ -22,7 +22,7 @@ const DIM       = "#8B93A7";
 
 /* ── Recommend grid items ─────────────────────────────────────────── */
 const RECOMMEND_ITEMS = [
-  { icon: Wallet,         label: "OkzByte\nWallet",    href: "/wallet" },
+  { icon: Wallet,         label: "Orax\nWallet",    href: "/wallet" },
   { icon: Gift,           label: "My Gifts",            href: "/my-gift" },
   { icon: Send,           label: "Pay / Send\nvia UID", href: "/wallet" },
   { icon: Layers,         label: "Options",             href: "/trade" },
@@ -292,7 +292,7 @@ export default function ProfileCenter() {
             },
             {
               tag: "For you",
-              title: "OkzByte Wealth — Yield Optimizer",
+              title: "Orax Wealth — Yield Optimizer",
               icon: <TrendingUp size={28} color="#10b981" />,
               bg: "rgba(16,185,129,0.07)",
               border: "rgba(16,185,129,0.25)",

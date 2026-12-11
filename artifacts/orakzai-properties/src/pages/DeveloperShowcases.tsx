@@ -39,7 +39,7 @@ const categories: Category[] = ["All Developers", "Top Rated Builders", "Luxury 
 const developers: Developer[] = [
   {
     id: "orakzai-group",
-    name: "Orakzai Group Developments",
+    name: "Orax Group Developments",
     headquarters: "Karachi, Pakistan",
     city: "Karachi",
     category: "Top Rated Builders",
@@ -51,10 +51,10 @@ const developers: Developer[] = [
     years: 18,
     cover: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
     about: "A full-service development company delivering residential, commercial, and mixed-use destinations with a disciplined focus on title, approvals, construction quality, and after-sales support.",
-    projects: [{ name: "Orakzai Heights", status: "Delivered", route: "/invest/off-plan" }, { name: "Orakzai Commercial Plaza", status: "Delivered", route: "/market/properties" }, { name: "Capital Arc Residences", status: "Under construction", route: "/invest/off-plan" }, { name: "Lakefront Estates", status: "Launching", route: "/invest/off-plan" }],
-    leadership: ["Faisal Orakzai · Founder & Chairman", "Ayesha Khan · Chief Development Officer", "Hamid Raza · Director, Construction"],
+    projects: [{ name: "Orax Heights", status: "Delivered", route: "/invest/off-plan" }, { name: "Orax Commercial Plaza", status: "Delivered", route: "/market/properties" }, { name: "Capital Arc Residences", status: "Under construction", route: "/invest/off-plan" }, { name: "Lakefront Estates", status: "Launching", route: "/invest/off-plan" }],
+    leadership: ["Faisal Orax · Founder & Chairman", "Ayesha Khan · Chief Development Officer", "Hamid Raza · Director, Construction"],
     specialties: ["Institutional governance", "Luxury residential", "Mixed-use districts", "Asset-backed investment"],
-    feedback: [{ quote: "Clear documentation, consistent updates, and a well-managed handover process.", author: "Nadia A. · Orakzai Heights owner" }, { quote: "The project team communicates like a serious long-term operator.", author: "Usman K. · Commercial investor" }],
+    feedback: [{ quote: "Clear documentation, consistent updates, and a well-managed handover process.", author: "Nadia A. · Orax Heights owner" }, { quote: "The project team communicates like a serious long-term operator.", author: "Usman K. · Commercial investor" }],
   },
   {
     id: "northstar-urban",
@@ -122,7 +122,7 @@ function DeveloperModal({ developer, initialTab, close }: { developer: Developer
   const [name, setName] = useState("");
   const [message, setMessage] = useState("Please share the corporate profile and current project availability.");
   const downloadProfile = () => {
-    const text = ["OKZBYTE DEVELOPER PROFILE", `Company: ${developer.name}`, `Headquarters: ${developer.headquarters}`, `Approval: ${developer.approval}`, `Delivered: ${developer.delivered}+`, `Active: ${developer.active}`, `Rating: ${developer.rating} (${developer.reviews}+ reviews)`, "", developer.about, "", "Projects:", ...developer.projects.map((project) => `- ${project.name} · ${project.status}`)].join("\n");
+    const text = ["ORAX DEVELOPER PROFILE", `Company: ${developer.name}`, `Headquarters: ${developer.headquarters}`, `Approval: ${developer.approval}`, `Delivered: ${developer.delivered}+`, `Active: ${developer.active}`, `Rating: ${developer.rating} (${developer.reviews}+ reviews)`, "", developer.about, "", "Projects:", ...developer.projects.map((project) => `- ${project.name} · ${project.status}`)].join("\n");
     const blob = new Blob([text], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");

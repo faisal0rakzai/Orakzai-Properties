@@ -130,7 +130,7 @@ function WhatsAppBtn({ phone, name, propertyTitle }: { phone: string | null; nam
   const clean = phone.replace(/\D/g, "");
   const intl = clean.startsWith("92") ? clean : `92${clean.replace(/^0/, "")}`;
   const msg = encodeURIComponent(
-    `Assalamu Alaikum${name ? ` ${name}` : ""}! I'm your Orakzai Properties agent. Following up regarding your inquiry for *${propertyTitle}*. I'd love to arrange a viewing — please let me know your availability. 🏡`
+    `Assalamu Alaikum${name ? ` ${name}` : ""}! I'm your Orax Properties agent. Following up regarding your inquiry for *${propertyTitle}*. I'd love to arrange a viewing — please let me know your availability. 🏡`
   );
   return (
     <a href={`https://wa.me/${intl}?text=${msg}`} target="_blank" rel="noopener noreferrer"
@@ -712,7 +712,7 @@ function ProfileForm({ profile, onSave }: { profile: any; onSave: () => void }) 
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           {[
-            { field: "agencyName", label: "Agency Name", placeholder: "e.g. Orakzai Real Estate" },
+            { field: "agencyName", label: "Agency Name", placeholder: "e.g. Orax Real Estate" },
             { field: "specialization", label: "Specialization", placeholder: "e.g. DHA Specialist, Luxury Homes" },
           ].map(({ field, label, placeholder }) => (
             <div key={field}>

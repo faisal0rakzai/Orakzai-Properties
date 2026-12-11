@@ -616,7 +616,7 @@ function SuccessScreen({ propertyId }: { propertyId: number }) {
                 </button>
               </Link>
               <button
-                onClick={() => navigator.share?.({ title: "Check out my property on Orakzai Properties", url: `${window.location.origin}${basePath}/property/${propertyId}` })}
+                onClick={() => navigator.share?.({ title: "Check out my property on Orax Properties", url: `${window.location.origin}${basePath}/property/${propertyId}` })}
                 className="flex-1 h-11 rounded-xl border border-white/10 text-[#6a7f99] hover:text-white hover:border-white/20 font-semibold text-sm transition-all flex items-center justify-center gap-1.5"
               >
                 <Share2 className="h-4 w-4" /> Share
@@ -799,7 +799,7 @@ export default function PostProperty() {
               <Lock className="h-9 w-9 text-[#C9A84C]" />
             </div>
             <h2 className="font-serif text-2xl text-white mb-2">Sign In Required</h2>
-            <p className="text-[#4a6080] text-sm mb-6 max-w-xs mx-auto">You must be signed in to post a property listing on Orakzai Properties.</p>
+            <p className="text-[#4a6080] text-sm mb-6 max-w-xs mx-auto">You must be signed in to post a property listing on Orax Properties.</p>
             <Link href={`${basePath}/sign-in`}>
               <button className="bg-[#C9A84C] hover:bg-[#e8c060] text-[#080f1a] font-black px-8 py-3 rounded-xl transition-all shadow-lg shadow-[#C9A84C]/25">
                 Sign In to Continue
@@ -1110,7 +1110,7 @@ export default function PostProperty() {
                           </div>
                           <div>
                             <div className={`font-bold text-sm mb-0.5 ${reqVerify ? "text-[#C9A84C]" : "text-white"}`}>
-                              Request Orakzai Verification Badge
+                              Request Orax Verification Badge
                             </div>
                             <p className="text-[#3a5070] text-xs leading-relaxed">
                               Get the <span className="text-[#C9A84C] font-semibold">Sovereign Verified</span> trust seal after a brief document review. Builds buyer confidence and increases inquiries by up to 3×.

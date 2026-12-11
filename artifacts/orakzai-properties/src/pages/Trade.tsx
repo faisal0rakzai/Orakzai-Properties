@@ -427,7 +427,7 @@ export default function Trade() {
         <div style={{ display: "flex", alignItems: "center", background: "rgba(201,168,76,0.08)", borderBottom: `1px solid ${BORD}`, padding: "8px 14px", gap: 8 }}>
           <span style={{ fontSize: 11, color: GOLD }}>🔔</span>
           <span style={{ flex: 1, fontSize: 11, color: DIM, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>
-            Important Notice: OkzByte Exchange — bStocks & Tokenized Real Estate Trading Now Live
+            Important Notice: Orax Exchange — bStocks & Tokenized Real Estate Trading Now Live
           </span>
           <button onClick={() => setAnnouncement(false)} style={{ background: "none", border: "none", cursor: "pointer" }}>
             <X size={13} color={DIM} />

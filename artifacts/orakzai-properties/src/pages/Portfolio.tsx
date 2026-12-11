@@ -668,7 +668,7 @@ function Dashboard() {
             className="flex items-start gap-2 bg-white/[0.015] border border-white/6 rounded-2xl p-4">
             <Shield className="w-4 h-4 text-[#C9A84C] mt-0.5 shrink-0" />
             <p className="text-[10px] text-[#2a3a50] leading-relaxed">
-              All investments are backed by legally verified, title-cleared real assets under the Orakzai Properties Trust Framework.
+              All investments are backed by legally verified, title-cleared real assets under the Orax Properties Trust Framework.
               Projected returns are indicative based on current market conditions. Past performance does not guarantee future results.
               Portfolio values are updated in real-time.
             </p>

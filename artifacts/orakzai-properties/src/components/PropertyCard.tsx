@@ -105,7 +105,7 @@ export default function PropertyCard({
         {isVerified && (
           <div className="absolute top-3 left-3 flex items-center gap-1 bg-[#080f1a]/85 border border-[#C9A84C]/50 rounded-full px-2 py-1 backdrop-blur-sm">
             <ShieldCheck className="h-3 w-3 text-[#C9A84C]" />
-            <span className="text-[#C9A84C] text-[9px] font-black tracking-widest uppercase">Orakzai Verified</span>
+            <span className="text-[#C9A84C] text-[9px] font-black tracking-widest uppercase">Orax Verified</span>
           </div>
         )}
 

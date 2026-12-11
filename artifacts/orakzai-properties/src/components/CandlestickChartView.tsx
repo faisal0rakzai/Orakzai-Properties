@@ -34,7 +34,7 @@ const ASSETS: Record<string, {
   "CSC/USDT":  { name:"Capital Smart City", price:2.1800, change:-1.40, high:2.3100, low:2.1200, vol:71200,   volUsdt:155000  },
   "DHA9/USDT": { name:"DHA Lahore Ph-9",    price:8.7500, change:1.20,  high:9.1000, low:8.4200, vol:95800,   volUsdt:838000  },
   "GBR/USDT":  { name:"Gulberg Residencia", price:3.6200, change:2.30,  high:3.8000, low:3.5500, vol:48900,   volUsdt:177000  },
-  "OKBOND/USDT":  { name:"Orakzai Bond",     price:0.8800, change:6.50,  high:0.9400, low:0.8200, vol:312000,  volUsdt:274000  },
+  "OKBOND/USDT":  { name:"Orax Bond",     price:0.8800, change:6.50,  high:0.9400, low:0.8200, vol:312000,  volUsdt:274000  },
   "BTI/USDT":  { name:"Bahria Town Isb",    price:5.1000, change:-0.70, high:5.2800, low:4.9700, vol:162400,  volUsdt:828000  },
 };
 
@@ -191,7 +191,7 @@ export default function CandlestickChartView({ pair, assetData, onBack, onBuy, o
       watermark: {
         visible: true, fontSize: 36,
         horzAlign: "center", vertAlign: "center",
-        color: "rgba(255,255,255,0.04)", text: "OKZBYTE",
+        color: "rgba(255,255,255,0.04)", text: "ORAX",
       } as any,
       handleScroll: true,
       handleScale: true,
@@ -488,7 +488,7 @@ export default function CandlestickChartView({ pair, assetData, onBack, onBuy, o
         })}
       </div>
 
-      {/* ── Candlestick Chart + OKZBYTE watermark + TV logo suppression ── */}
+      {/* ── Candlestick Chart + ORAX watermark + TV logo suppression ── */}
       <style>{`
         .tv-lightweight-charts a,
         .tv-lightweight-charts [class*="logo"],
@@ -499,7 +499,7 @@ export default function CandlestickChartView({ pair, assetData, onBack, onBuy, o
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
       <div style={{ position: "relative", height: 270, width: "100%", background: BG }}>
-        {/* Fallback OKZBYTE watermark — always visible behind candles */}
+        {/* Fallback ORAX watermark — always visible behind candles */}
         <div style={{
           position: "absolute", inset: 0,
           display: "flex", alignItems: "center", justifyContent: "center",
@@ -509,7 +509,7 @@ export default function CandlestickChartView({ pair, assetData, onBack, onBuy, o
           userSelect: "none",
           fontFamily: "'Plus Jakarta Sans', sans-serif",
         }}>
-          OKZBYTE
+          ORAX
         </div>
         {/* Loading overlay for Binance fetch */}
         {loading && (

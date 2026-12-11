@@ -239,7 +239,7 @@ function SettingsPage() {
           <SettingRow
             icon={Megaphone} color="text-purple-400" bg="bg-purple-500/10"
             label="System Updates"
-            description="Announcements from Chairman Faisal & Orakzai Group"
+            description="Announcements from Chairman Faisal & Orax Group"
             checked={settings?.systemUpdates ?? true}
             onChange={v => handleToggle("systemUpdates", v)}
             delay={0.3}
@@ -292,7 +292,7 @@ function SettingsPage() {
           className="flex items-start gap-2 bg-white/[0.015] border border-white/6 rounded-2xl p-4">
           <Shield className="w-4 h-4 text-[#C9A84C] mt-0.5 shrink-0" />
           <p className="text-[10px] text-[#2a3a50] leading-relaxed">
-            Orakzai Properties sends alerts strictly related to your investments, listings, and wallet activity.
+            Orax Properties sends alerts strictly related to your investments, listings, and wallet activity.
             We never share your contact details with third parties. You can disable any alert category at any time.
           </p>
         </motion.div>

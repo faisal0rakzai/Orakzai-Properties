@@ -17,8 +17,8 @@ import Portfolio from "@/pages/Portfolio";
 import TradingFloor from "@/pages/TradingFloor";
 import Wallet from "@/pages/Wallet";
 import AssetTokenDetail from "@/pages/AssetTokenDetail";
-import OkzBytePayReceive from "@/pages/OkzBytePayReceive";
-import OkzBytePaySend from "@/pages/OkzBytePaySend";
+import OraxPayReceive from "@/pages/OkzBytePayReceive";
+import OraxPaySend from "@/pages/OkzBytePaySend";
 import DepositDetail from "@/pages/DepositDetail";
 import Notifications from "@/pages/Notifications";
 import NotificationSettings from "@/pages/NotificationSettings";
@@ -173,7 +173,7 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
           boxShadow: "0 0 0 1px rgba(201,168,76,0.18), 0 12px 48px rgba(201,168,76,0.18)",
           animation: "splashPop 0.5s cubic-bezier(.34,1.56,.64,1) both",
         }}>
-          <img src={`${BASE}okzbyte-icon.png`} alt="OkzByte"
+          <img src={`${BASE}orax-logo.png`} alt="Orax"
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         </div>
 
@@ -371,8 +371,8 @@ function AppContent() {
               <Route path="/support" component={Support} />
               <Route path="/customer-service" component={CustomerService} />
               <Route path="/history" component={WithdrawalHistoryPage} />
-              <Route path="/wallet/okzbyte-pay" component={OkzBytePayReceive} />
-              <Route path="/wallet/okzbyte-pay-send" component={OkzBytePaySend} />
+              <Route path="/wallet/okzbyte-pay" component={OraxPayReceive} />
+              <Route path="/wallet/okzbyte-pay-send" component={OraxPaySend} />
               <Route path="/wallet/transaction/:id" component={DepositDetail} />
               <Route path="/project/azan-smart-city" component={AzanSmartCity} />
               <Route path="/notifications" component={Notifications} />

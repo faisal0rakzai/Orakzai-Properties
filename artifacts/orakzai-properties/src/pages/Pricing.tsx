@@ -323,7 +323,7 @@ export default function Pricing() {
           transition={{ delay: 0.9 }}
           className="mt-16 text-center space-y-3"
         >
-          <p className="text-[#3a5070] text-xs">Payments are processed securely through your Orakzai Wallet in PKR.</p>
+          <p className="text-[#3a5070] text-xs">Payments are processed securely through your Orax Wallet in PKR.</p>
           <p className="text-[#3a5070] text-xs">Cancel anytime. Auto-renewal can be turned off from the Agent Dashboard.</p>
           <p className="text-[#2a3a50] text-xs">Questions? Contact <span className="text-[#C9A84C]">support@orakzai.pk</span></p>
         </motion.div>

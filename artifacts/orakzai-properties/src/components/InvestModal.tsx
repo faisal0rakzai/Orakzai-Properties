@@ -86,7 +86,7 @@ function CertificateFlash({ transactionId, title }: { transactionId: string; tit
             <Award className="w-7 h-7 text-[#C9A84C]" />
           </div>
         </div>
-        <div className="text-[10px] text-[#C9A84C] uppercase tracking-[0.3em] mb-1">Orakzai Investment Grid</div>
+        <div className="text-[10px] text-[#C9A84C] uppercase tracking-[0.3em] mb-1">Orax Investment Grid</div>
         <div className="text-[10px] text-[#4a6080] mb-3">Digital Certificate of Ownership</div>
         <div className="font-serif text-base text-white font-bold mb-1 leading-snug">{title}</div>
         <div className="flex justify-center gap-1 mb-4">
@@ -155,7 +155,7 @@ export default function InvestModal({ project, onClose }: Props) {
     const userName = user?.firstName ?? user?.username ?? "Chairman";
     toast({
       title: `Congratulations Chairman ${userName}!`,
-      description: "Your investment is now active on the Orakzai Grid.",
+      description: "Your investment is now active on the Orax Grid.",
     });
     navigate("/portfolio");
   }, [onClose, user, toast, navigate]);
@@ -316,7 +316,7 @@ export default function InvestModal({ project, onClose }: Props) {
                   <div>
                     <div className="text-xs font-semibold text-[#C9A84C] mb-0.5">Sovereign Guarantee</div>
                     <div className="text-[10px] text-[#4a6080] leading-relaxed">
-                      This investment is backed by legally verified, title-cleared real assets under the Orakzai Properties Trust Framework. All transactions are immutably recorded on the Orakzai Grid.
+                      This investment is backed by legally verified, title-cleared real assets under the Orax Properties Trust Framework. All transactions are immutably recorded on the Orax Grid.
                     </div>
                   </div>
                 </div>

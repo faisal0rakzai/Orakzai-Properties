@@ -44,7 +44,7 @@ function parseDurationMonths(duration: string): number {
 
 const DEMO_PROJECT = {
   id: 0,
-  title: "Orakzai Heights — Premium Tower",
+  title: "Orax Heights — Premium Tower",
   description:
     "A 25-storey luxury mixed-use tower in the heart of DHA Lahore, combining premium residences with high-yield commercial floors. Each fractional token represents a proportional ownership stake in the asset, entitling holders to rental income distribution and capital appreciation on exit.",
   location: "DHA Phase 6, Lahore",

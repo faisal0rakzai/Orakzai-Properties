@@ -21,7 +21,7 @@ const ASSETS = [
   { ticker: "BTI",  name: "Bahria Town Isb",    defaultPrice: 5.1000 },
   { ticker: "GBR",  name: "Gulberg Residencia", defaultPrice: 3.6200 },
   { ticker: "CSC",  name: "Capital Smart City", defaultPrice: 2.1800 },
-  { ticker: "OKBOND",  name: "Orakzai Bond",     defaultPrice: 0.8800 },
+  { ticker: "OKBOND",  name: "Orax Bond",     defaultPrice: 0.8800 },
 ];
 
 export default function AdminConfig() {
@@ -80,7 +80,7 @@ export default function AdminConfig() {
         </div>
         <div>
           <div style={{ fontWeight: 800, fontSize: 16, color: FG }}>Admin Panel</div>
-          <div style={{ fontSize: 11, color: DIM }}>Orakzai Properties · Admin Only</div>
+          <div style={{ fontSize: 11, color: DIM }}>Orax Properties · Admin Only</div>
         </div>
         <div style={{ marginLeft: "auto", background: "rgba(243,186,47,0.1)", border: `1px solid rgba(243,186,47,0.25)`, borderRadius: 6, padding: "3px 10px", fontSize: 10, color: GOLD, fontWeight: 700 }}>
           ADMIN

@@ -1,5 +1,5 @@
 /**
- * Deterministic OkzByte identity & deposit address generator.
+ * Deterministic Orax identity & deposit address generator.
  * All values are derived from the Firebase UID — same UID always
  * produces the same addresses.  Results are cached in localStorage.
  */
@@ -24,8 +24,8 @@ function lcg(seed: number): () => number {
   };
 }
 
-/** 9-digit unique OkzByte user ID */
-export function generateOkzByteUID(firebaseUid: string): string {
+/** 9-digit unique Orax user ID */
+export function generateOraxUID(firebaseUid: string): string {
   const h = hashStr(firebaseUid, 0x4f4b5a42); // "OKZB"
   const num = (h % 900_000_000) + 100_000_000;
   return num.toString();
@@ -87,7 +87,7 @@ export function getUserCryptoProfile(firebaseUid: string): UserCryptoProfile {
 
 function buildProfile(uid: string): UserCryptoProfile {
   return {
-    okzbyteUid:     generateOkzByteUID(uid),
+    okzbyteUid:     generateOraxUID(uid),
     bep20Address:   generateBEP20Address(uid),
     trc20Address:   generateTRC20Address(uid),
     polygonAddress: generatePolygonAddress(uid),

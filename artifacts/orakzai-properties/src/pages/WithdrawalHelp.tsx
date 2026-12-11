@@ -117,8 +117,8 @@ const onChainSteps = [
 const internalTransferSteps = [
   { text: "Tap Assets → Withdraw.", emphasis: ["Assets", "Withdraw"] },
   { text: "Select the token to transfer." },
-  { text: "Choose Send to OkzByte Users (Internal Transfer).", emphasis: ["Send to OkzByte Users (Internal Transfer)"] },
-  { text: "Enter the recipient's account information (Email, Mobile Number, or OkzByte UID) and Quantity, then tap Submit.", emphasis: ["Email", "Mobile Number", "OkzByte UID", "Quantity", "Submit"] },
+  { text: "Choose Send to Orax Users (Internal Transfer).", emphasis: ["Send to Orax Users (Internal Transfer)"] },
+  { text: "Enter the recipient's account information (Email, Mobile Number, or Orax UID) and Quantity, then tap Submit.", emphasis: ["Email", "Mobile Number", "Orax UID", "Quantity", "Submit"] },
   { text: "Double-check the recipient UID and details, then tap Confirm.", emphasis: ["recipient UID", "Confirm"] },
   { text: "Enter the security verification codes and tap Confirm. Zero-fee transfer completes instantly.", emphasis: ["security verification codes", "Confirm"] },
 ];
@@ -128,8 +128,8 @@ export default function WithdrawalHelp() {
 
   const shareGuide = async () => {
     const shareData = {
-      title: "How to Withdraw on OkzByte",
-      text: "Step-by-step guide for on-chain withdrawals and OkzByte Pay internal transfers.",
+      title: "How to Withdraw on Orax",
+      text: "Step-by-step guide for on-chain withdrawals and Orax Pay internal transfers.",
       url: window.location.href,
     };
     try {
@@ -177,7 +177,7 @@ export default function WithdrawalHelp() {
           <ArrowLeft size={24} />
         </button>
         <h1 style={{ flex: 1, margin: 0, fontSize: 17, fontWeight: 800, letterSpacing: "-0.2px" }}>
-          How to Withdraw on OkzByte
+          How to Withdraw on Orax
         </h1>
         <button
           type="button"
@@ -209,7 +209,7 @@ export default function WithdrawalHelp() {
 
         <div style={{ marginBottom: 34 }}>
           <h2 style={{ margin: 0, color: D.fg, fontSize: "clamp(25px, 7vw, 34px)", lineHeight: 1.16, fontWeight: 850, letterSpacing: "-0.8px" }}>
-            How to Withdraw on OkzByte (App)
+            How to Withdraw on Orax (App)
           </h2>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 22, color: D.dim, fontSize: 13 }}>
             <time dateTime="2026-08-10T13:15:05">2026-08-10 13:15:05</time>
@@ -228,12 +228,12 @@ export default function WithdrawalHelp() {
             1. How to Make an On-Chain Withdrawal
           </h3>
           <p style={{ margin: 0, color: D.mid, fontSize: 14, lineHeight: 1.6 }}>
-            Follow these steps to withdraw crypto or tokens from OkzByte to another exchange or wallet.
+            Follow these steps to withdraw crypto or tokens from Orax to another exchange or wallet.
           </p>
           <StepList steps={onChainSteps.slice(0, 4)} />
-          <GuideImage src={GUIDE_IMAGES.stepsOneToFour} alt="OkzByte withdrawal steps one through four" />
+          <GuideImage src={GUIDE_IMAGES.stepsOneToFour} alt="Orax withdrawal steps one through four" />
           <StepList steps={onChainSteps.slice(4)} />
-          <GuideImage src={GUIDE_IMAGES.stepsFiveToEight} alt="OkzByte withdrawal steps five through eight" />
+          <GuideImage src={GUIDE_IMAGES.stepsFiveToEight} alt="Orax withdrawal steps five through eight" />
         </section>
 
         <section aria-labelledby="internal-transfer-title" style={{ marginBottom: 42 }}>
@@ -241,10 +241,10 @@ export default function WithdrawalHelp() {
             2. How to Make an Internal Transfer
           </h3>
           <p style={{ margin: 0, color: D.mid, fontSize: 14, lineHeight: 1.6 }}>
-            Send funds instantly to another OkzByte user without a network fee.
+            Send funds instantly to another Orax user without a network fee.
           </p>
           <StepList steps={internalTransferSteps} />
-          <GuideImage src={GUIDE_IMAGES.stepsOneToFour} alt="OkzByte Assets and withdrawal method selection screens" />
+          <GuideImage src={GUIDE_IMAGES.stepsOneToFour} alt="Orax Assets and withdrawal method selection screens" />
         </section>
 
         <section aria-labelledby="important-notes-title">
