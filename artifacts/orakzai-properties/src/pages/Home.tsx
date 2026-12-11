@@ -30,12 +30,12 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
   const MARKET_TABS = ["Favorites", "Hot", "Projects", "Building", "Commercial", "Prediction", "RWA Tokens"];
 
   const RWA_PAIRS = [
-    { symbol: "DHA9",   quote: "USDT", name: "DHA Phase 9 Plot",       price: "0.00010", chg: "+2.78", pos: true,  logo: undefined },
-    { symbol: "OKBOND", quote: "USDT", name: "Orax OKBOND",        price: "0.00029", chg: "+0.94", pos: true,  logo: "tokens/token-obk.png" },
-    { symbol: "BTI",    quote: "USDT", name: "Bahria Town Islamabad",  price: "0.00010", chg: "+1.62", pos: true,  logo: undefined },
-    { symbol: "ASC",    quote: "USDT", name: "Azan Smart City",        price: "0.00010", chg: "-0.36", pos: false, logo: "tokens/token-asc.jpg" },
-    { symbol: "CSC",    quote: "USDT", name: "Capital Smart City",     price: "0.00010", chg: "+1.24", pos: true,  logo: "tokens/token-csc.jpg" },
-    { symbol: "GBR",    quote: "USDT", name: "Gulberg Residencia",     price: "0.00010", chg: "-0.54", pos: false, logo: "tokens/token-gbr.png" },
+    { symbol: "DHA9",   quote: "USDT", name: "DHA Phase 9 Plot",       price: "0.00010", chg: "+2.78", pos: true,  category: "Building", logo: undefined },
+    { symbol: "OKBOND", quote: "USDT", name: "Orax OKBOND",        price: "0.00029", chg: "+0.94", pos: true,  category: "RWA Tokens", logo: "tokens/token-obk.png" },
+    { symbol: "BTI",    quote: "USDT", name: "Bahria Town Islamabad",  price: "0.00010", chg: "+1.62", pos: true,  category: "Building", logo: undefined },
+    { symbol: "ASC",    quote: "USDT", name: "Azan Smart City",        price: "0.00010", chg: "-0.36", pos: false, category: "Projects", logo: "tokens/token-asc.jpg" },
+    { symbol: "CSC",    quote: "USDT", name: "Capital Smart City",     price: "0.00010", chg: "+1.24", pos: true,  category: "Projects", logo: "tokens/token-csc.jpg" },
+    { symbol: "GBR",    quote: "USDT", name: "Gulberg Residencia",     price: "0.00010", chg: "-0.54", pos: false, category: "Projects", logo: "tokens/token-gbr.png" },
   ];
   const QUOTE_FILTERS = ["USDT", "USDC", "OKBOND"];
   const MARKET_MODES = ["All", "Buy", "Sell", "Rent", "Booking", "Investment", "Installments", "Construction", "Fractional", "Luxury", "Commercial", "International"];
@@ -466,6 +466,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
     const [activeTypeFilter, setActiveTypeFilter] = useState("Spot");
     const [activeQuote, setActiveQuote] = useState("USDT");
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const countdownTrackRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
       const fn = () => setHeaderScrolled(window.scrollY > 30);
@@ -555,11 +556,16 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
     };
 
     const currentInsight = AI_INSIGHTS[aiInsightIndex];
-    const todayPnl = walletBalance * -0.0225;
-    const todayPnlPct = -2.25;
+    const visibleRwaPairs = RWA_PAIRS.map((pair, index) => ({ pair, index })).filter(({ pair, index }) => {
+      if (pair.quote !== activeQuote) return false;
+      if (activeMarketTab === "Favorites") return savedIds.has(-(index + 1));
+      if (["Projects", "Building", "Commercial", "Prediction"].includes(activeMarketTab)) return pair.category === activeMarketTab;
+      return true;
+    });
+    if (activeMarketTab === "Hot") visibleRwaPairs.sort((a, b) => Math.abs(parseFloat(b.pair.chg)) - Math.abs(parseFloat(a.pair.chg)));
 
     return (
-      <div style={{ minHeight: "100dvh", width: "100%", maxWidth: "100vw", overflowX: "hidden", background: BG, color: "#F5F5F5", fontFamily: "'Plus Jakarta Sans',sans-serif", paddingBottom: 100, boxSizing: "border-box" as const }}>
+      <div className="orax-home" style={{ minHeight: "100dvh", width: "100%", maxWidth: "100vw", overflowX: "hidden", background: BG, color: "#F5F5F5", fontFamily: "'Plus Jakarta Sans',sans-serif", paddingBottom: 100, boxSizing: "border-box" as const }}>
         <KYCGateModal open={kycModalOpen} onClose={() => setKycModalOpen(false)} featureName={kycModalFeature} />
         {/* Ambient glow */}
         <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden" }}>
@@ -570,9 +576,9 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
         {/* ══════════════════════════════════════════════════════════
             BINANCE-STYLE HEADER
         ══════════════════════════════════════════════════════════ */}
-        <motion.header initial={{ y: -60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 }}
+        <motion.header className="orax-home-header" initial={{ y: -60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 }}
           style={{ position: "sticky", top: 0, zIndex: 50, background: headerScrolled ? "rgba(4,8,20,0.97)" : "rgba(4,8,20,0.85)", backdropFilter: "blur(22px)", borderBottom: `1px solid ${headerScrolled ? BORDER_GOLD : BORDER}`, transition: "all 0.3s" }}>
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 16px", height: 54, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <div className="orax-home-header-row" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 16px", height: 54, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
 
             {/* Left: User Profile Avatar */}
             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.95 }}
@@ -590,7 +596,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
             </motion.div>
 
             {/* Center: Exchange | Market dual-mode toggle */}
-            <div style={{ display: "flex", alignItems: "center", background: "rgba(255,255,255,0.06)", borderRadius: 26, padding: "3px", gap: 2, flexShrink: 0 }}>
+            <div className="orax-mode-toggle" style={{ display: "flex", alignItems: "center", background: "rgba(255,255,255,0.06)", borderRadius: 26, padding: "3px", gap: 2, flexShrink: 0 }}>
               {(["exchange", "market"] as const).map(tab => {
                 const active = headerTab === tab;
                 return (
@@ -610,13 +616,13 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
             </div>
 
             {/* Right: Search + Chat + Notifications */}
-            <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
-              <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} onClick={() => { setSearchFocused(true); setTimeout(() => { searchInputRef.current?.focus(); searchInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 50); }}
+            <div className="orax-home-header-utilities" style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
+              <motion.button className="orax-home-header-action" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} onClick={() => { setSearchFocused(true); setTimeout(() => { searchInputRef.current?.focus(); searchInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 50); }}
                 style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center" }}>
                 <Search size={19} color="#EAECEF" />
               </motion.button>
               <div style={{ position: "relative" }}>
-                <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.92 }} onClick={() => { setNotifOpen(v => !v); setMenuOpen(false); }}
+                <motion.button className="orax-home-header-action" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.92 }} onClick={() => { setNotifOpen(v => !v); setMenuOpen(false); }}
                   style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", position: "relative" }}>
                   <Bell size={19} color="#EAECEF" />
                   <span style={{ position: "absolute", top: -2, right: -2, width: 7, height: 7, borderRadius: "50%", background: GOLD, border: "1.5px solid #040b14" }} />
@@ -665,7 +671,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
           </AnimatePresence>
         </motion.header>
 
-        <div style={{ position: "relative", zIndex: 1, maxWidth: 1200, width: "100%", boxSizing: "border-box" as const, margin: "0 auto", padding: "0 16px" }}>
+        <div className="orax-home-main" style={{ position: "relative", zIndex: 1, maxWidth: 1200, width: "100%", boxSizing: "border-box" as const, margin: "0 auto", padding: "0 16px" }}>
 
           {/* ══════════════════════════════════════════════════════════
               BINANCE-STYLE PORTFOLIO VALUE SECTION
@@ -676,7 +682,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
                 style={{ padding: "20px 0 0" }}>
                 {/* Est. Total Value */}
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                  <span style={{ fontSize: 13, color: "#8B93A7", fontWeight: 500 }}>Est. Total Value(PKR)</span>
+                  <span style={{ fontSize: 13, color: "#8B93A7", fontWeight: 500 }}>Wallet balance (PKR)</span>
                   <motion.button whileTap={{ scale: 0.9 }} onClick={() => setBalanceVisible(v => !v)}
                     style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex" }}>
                     {balanceVisible ? <Eye size={15} color="#8B93A7" /> : <EyeOff size={15} color="#8B93A7" />}
@@ -685,27 +691,16 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
                 </div>
 
                 {/* Big balance row */}
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 6 }}>
-                  <div>
-                    <div style={{ fontSize: 32, fontWeight: 900, color: "#EAECEF", letterSpacing: -0.5, lineHeight: 1 }}>
+                <div className="orax-home-balance-row" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 6 }}>
+                  <div className="orax-home-balance-copy">
+                    <div className="orax-home-balance-value" style={{ fontSize: 32, fontWeight: 900, color: "#EAECEF", letterSpacing: -0.5, lineHeight: 1 }}>
                       {balanceVisible ? `₨${walletBalance.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "₨ ••••••"}
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8 }}>
-                      {balanceVisible ? (
-                        <>
-                          <span style={{ fontSize: 12, color: todayPnlPct < 0 ? "#ef4444" : "#10b981", fontWeight: 600 }}>
-                            Today's PNL {todayPnl < 0 ? `-₨${Math.abs(todayPnl).toFixed(4)}` : `+₨${todayPnl.toFixed(4)}`}
-                          </span>
-                          <span style={{ fontSize: 12, color: todayPnlPct < 0 ? "#ef4444" : "#10b981", fontWeight: 600 }}>({todayPnlPct}%)</span>
-                          <ChevronDown size={12} color={todayPnlPct < 0 ? "#ef4444" : "#10b981"} />
-                        </>
-                      ) : (
-                        <span style={{ fontSize: 12, color: "#8B93A7" }}>Today's PNL ••••</span>
-                      )}
-                    </div>
+                    <div className="orax-home-performance-note">PNL data unavailable</div>
                   </div>
                   <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                     onClick={() => setLocation("/wallet")}
+                    className="orax-home-add-funds"
                     style={{ padding: "12px 22px", borderRadius: 10, background: GOLD, border: "none", color: "#040b14", fontSize: 14, fontWeight: 800, cursor: "pointer", flexShrink: 0, boxShadow: `0 4px 20px rgba(201,168,76,0.35)` }}>
                     Add Funds
                   </motion.button>
@@ -719,7 +714,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
 
                 {/* Est. Total Value — identical to Exchange hero */}
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                  <span style={{ fontSize: 13, color: "#8B93A7", fontWeight: 500 }}>Est. Total Value(PKR)</span>
+                  <span style={{ fontSize: 13, color: "#8B93A7", fontWeight: 500 }}>Wallet balance (PKR)</span>
                   <motion.button whileTap={{ scale: 0.9 }} onClick={() => setBalanceVisible(v => !v)}
                     style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex" }}>
                     {balanceVisible ? <Eye size={15} color="#8B93A7" /> : <EyeOff size={15} color="#8B93A7" />}
@@ -728,27 +723,16 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
                 </div>
 
                 {/* Big balance row — identical to Exchange hero */}
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 6 }}>
-                  <div>
-                    <div style={{ fontSize: 32, fontWeight: 900, color: "#EAECEF", letterSpacing: -0.5, lineHeight: 1 }}>
+                <div className="orax-home-balance-row" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 6 }}>
+                  <div className="orax-home-balance-copy">
+                    <div className="orax-home-balance-value" style={{ fontSize: 32, fontWeight: 900, color: "#EAECEF", letterSpacing: -0.5, lineHeight: 1 }}>
                       {balanceVisible ? `₨${walletBalance.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "₨ ••••••"}
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8 }}>
-                      {balanceVisible ? (
-                        <>
-                          <span style={{ fontSize: 12, color: todayPnlPct < 0 ? "#ef4444" : "#10b981", fontWeight: 600 }}>
-                            Today's PNL {todayPnl < 0 ? `-₨${Math.abs(todayPnl).toFixed(4)}` : `+₨${todayPnl.toFixed(4)}`}
-                          </span>
-                          <span style={{ fontSize: 12, color: todayPnlPct < 0 ? "#ef4444" : "#10b981", fontWeight: 600 }}>({todayPnlPct}%)</span>
-                          <ChevronDown size={12} color={todayPnlPct < 0 ? "#ef4444" : "#10b981"} />
-                        </>
-                      ) : (
-                        <span style={{ fontSize: 12, color: "#8B93A7" }}>Today's PNL ••••</span>
-                      )}
-                    </div>
+                    <div className="orax-home-performance-note">PNL data unavailable</div>
                   </div>
                   <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                     onClick={() => setLocation("/wallet")}
+                    className="orax-home-add-funds"
                     style={{ padding: "12px 22px", borderRadius: 10, background: GOLD, border: "none", color: "#040b14", fontSize: 14, fontWeight: 800, cursor: "pointer", flexShrink: 0, boxShadow: `0 4px 20px rgba(201,168,76,0.35)` }}>
                     Add Funds
                   </motion.button>
@@ -779,9 +763,9 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
               BINANCE-STYLE QUICK ACTIONS (2×4 icon grid)
           ══════════════════════════════════════════════════════════ */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }} style={{ padding: "24px 0 0" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px 8px" }}>
+            <div className="orax-home-actions-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px 8px" }}>
               {QUICK_ACTIONS.map(action => (
-                <motion.button key={action.label} whileHover={{ y: -2 }} whileTap={{ scale: 0.95 }}
+                <motion.button className="orax-home-action" key={action.label} whileHover={{ y: -2 }} whileTap={{ scale: 0.95 }}
                   onClick={() => handleQuickAction(action)}
                   style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 7, background: "none", border: "none", cursor: "pointer", padding: "2px 0", position: "relative" }}>
                   <div style={{ width: 52, height: 52, borderRadius: 16, background: action.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, position: "relative" }}>
@@ -811,10 +795,11 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }} style={{ padding: "26px 0 0" }}>
             <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 16, padding: "14px 16px" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <Zap size={14} color={GOLD} />
-                  <span style={{ fontSize: 13, fontWeight: 700, color: "#EAECEF" }}>Property Countdown</span>
-                </div>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: "#EAECEF" }}>Upcoming Projects</span>
+                  <span className="orax-demo-project-note">sample schedules</span>
+                  </div>
                 <button onClick={() => setLocation("/invest")}
                   style={{ background: "none", border: "none", cursor: "pointer", color: "#8B93A7", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }}>
                   More <ChevronRight size={12} />
@@ -822,9 +807,9 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
               </div>
 
               {/* Scrollable countdown cards */}
-              <div style={{ display: "flex", gap: 10, overflowX: "auto", scrollbarWidth: "none" as const, paddingBottom: 4 }}>
+              <div className="orax-countdown-track" ref={countdownTrackRef} onScroll={event => { const track = event.currentTarget; const maxScroll = track.scrollWidth - track.clientWidth; if (maxScroll > 0) setCountdownActive(Math.round((track.scrollLeft / maxScroll) * (COUNTDOWN_PROJECTS.length - 1))); }} style={{ display: "flex", gap: 10, overflowX: "auto", scrollbarWidth: "none" as const, paddingBottom: 4 }}>
                 {COUNTDOWN_PROJECTS.map((proj, i) => (
-                  <motion.div key={proj.symbol} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+                  <motion.div className="orax-countdown-card" key={proj.symbol} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
                     onClick={() => setLocation("/invest")}
                     style={{ flexShrink: 0, width: 165, background: i === countdownActive ? `${proj.color}10` : "rgba(255,255,255,0.03)", border: `1px solid ${i === countdownActive ? `${proj.color}30` : BORDER}`, borderRadius: 14, padding: "12px 14px", cursor: "pointer" }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
@@ -852,11 +837,11 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
               </div>
 
               {/* Dot indicators */}
-              <div style={{ display: "flex", justifyContent: "center", gap: 5, marginTop: 10 }}>
+              <div className="orax-countdown-indicators" style={{ display: "flex", justifyContent: "center", gap: 5, marginTop: 10 }}>
                 {COUNTDOWN_PROJECTS.map((_, i) => (
-                  <motion.div key={i} animate={{ width: i === countdownActive ? 18 : 6, background: i === countdownActive ? GOLD : "rgba(255,255,255,0.15)" }}
-                    onClick={() => setCountdownActive(i)}
-                    style={{ height: 6, borderRadius: 3, cursor: "pointer", transition: "all 0.3s" }} />
+                  <motion.button type="button" key={i} aria-label={`Show project ${i + 1}: ${COUNTDOWN_PROJECTS[i].name}`} aria-pressed={i === countdownActive} animate={{ width: i === countdownActive ? 18 : 6, background: i === countdownActive ? GOLD : "rgba(255,255,255,0.15)" }}
+                    onClick={() => { const track = countdownTrackRef.current; setCountdownActive(i); if (track) { const maxScroll = track.scrollWidth - track.clientWidth; track.scrollTo({ left: maxScroll * i / (COUNTDOWN_PROJECTS.length - 1), behavior: "smooth" }); } }}
+                    style={{ height: 6, padding: 0, border: 0, borderRadius: 3, cursor: "pointer", transition: "all 0.3s" }} />
                 ))}
               </div>
             </div>
@@ -868,21 +853,23 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} id="listings-section" style={{ padding: "28px 0 0" }}>
 
             {/* ── Primary Category Tabs ── */}
-            <div style={{ display: "flex", gap: 0, overflowX: "auto", scrollbarWidth: "none" as const, borderBottom: `1px solid ${BORDER}`, marginBottom: 14 }}>
+            <div className="orax-market-category-tabs" style={{ display: "flex", gap: 0, overflowX: "auto", scrollbarWidth: "none" as const, borderBottom: `1px solid ${BORDER}`, marginBottom: 14 }}>
               {MARKET_TABS.map(tab => (
-                <motion.button key={tab} whileTap={{ scale: 0.96 }} onClick={() => setActiveMarketTab(tab)}
+                <motion.button key={tab} type="button" aria-pressed={activeMarketTab === tab} whileTap={{ scale: 0.96 }} onClick={() => setActiveMarketTab(tab)}
                   style={{ flexShrink: 0, padding: "8px 14px", background: "none", border: "none", cursor: "pointer", fontSize: 13, fontWeight: activeMarketTab === tab ? 700 : 500, color: activeMarketTab === tab ? "#EAECEF" : "#6B7C93", borderBottom: `2px solid ${activeMarketTab === tab ? GOLD : "transparent"}`, marginBottom: -1, transition: "all 0.2s", fontFamily: "'Plus Jakarta Sans',sans-serif", position: "relative" as const, whiteSpace: "nowrap" as const }}>
                   {tab === "Hot" ? <>Hot <Flame size={11} color="#ef4444" style={{ display: "inline", verticalAlign: "middle" }} /></> : tab}
                 </motion.button>
               ))}
             </div>
 
+            <div className="orax-demo-market-note" role="note">Sample market data · not live quotes</div>
+
             {/* ── Quote Currency Toggles: USDT | USDC | OKBOND ── */}
             <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
               {QUOTE_FILTERS.map(q => {
                 const active = q === activeQuote;
                 return (
-                  <motion.button key={q} whileTap={{ scale: 0.97 }} onClick={() => setActiveQuote(q)}
+                <motion.button key={q} type="button" aria-pressed={active} whileTap={{ scale: 0.97 }} onClick={() => setActiveQuote(q)}
                     style={{ height: 28, padding: "0 14px", borderRadius: 6, fontSize: 12, fontWeight: active ? 700 : 500, cursor: "pointer", background: active ? GOLD : "rgba(255,255,255,0.04)", border: active ? "none" : "1px solid rgba(255,255,255,0.07)", color: active ? "#040b14" : "#6B7C93", transition: "all 0.2s", fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
                     {q}
                   </motion.button>
@@ -892,14 +879,14 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
 
             {/* ── Column Headers ── */}
             <div style={{ display: "flex", alignItems: "center", padding: "0 4px 10px", borderBottom: `1px solid ${BORDER}` }}>
-              <div style={{ flex: 1, fontSize: 11, color: "#6B7C93", fontWeight: 600 }}>Name / Vol</div>
-              <div style={{ width: 90, textAlign: "right" as const, fontSize: 11, color: "#6B7C93", fontWeight: 600 }}>Last Price</div>
-              <div style={{ width: 80, textAlign: "right" as const, fontSize: 11, color: "#6B7C93", fontWeight: 600 }}>24h Chg%</div>
+              <div style={{ flex: 1, fontSize: 11, color: "#6B7C93", fontWeight: 600 }}>Asset</div>
+              <div className="orax-market-price-column" style={{ width: 90, textAlign: "right" as const, fontSize: 11, color: "#6B7C93", fontWeight: 600 }}>Last Price</div>
+              <div className="orax-market-change-column" style={{ width: 80, textAlign: "right" as const, fontSize: 11, color: "#6B7C93", fontWeight: 600 }}>24h Chg%</div>
             </div>
 
             {/* ── RWA Ticker Rows ── */}
-            {RWA_PAIRS.map((pair, i) => (
-              <motion.div key={pair.symbol}
+            {visibleRwaPairs.map(({ pair, index: pairIndex }, i) => (
+              <motion.div className="orax-market-row" key={pair.symbol}
                 initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => setLocation(`/trade/${pair.symbol}-${pair.quote}`)}
@@ -921,27 +908,30 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
 
                 {/* Name + vol */}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 5, minWidth: 0 }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: "#EAECEF", fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{pair.symbol}</span>
                     <span style={{ fontSize: 10, color: "#6B7C93" }}>/{pair.quote}</span>
+                    <button type="button" aria-label={`${savedIds.has(-(pairIndex + 1)) ? "Remove" : "Add"} ${pair.symbol} ${savedIds.has(-(pairIndex + 1)) ? "from" : "to"} favorites`} onClick={event => { event.stopPropagation(); toggleSave(-(pairIndex + 1)); }} style={{ width: 28, height: 28, marginLeft: "auto", display: "grid", placeItems: "center", flexShrink: 0, background: "transparent", border: 0, borderRadius: 8, cursor: "pointer" }}>
+                      <Heart size={14} color={savedIds.has(-(pairIndex + 1)) ? GOLD : "#6B7C93"} fill={savedIds.has(-(pairIndex + 1)) ? GOLD : "none"} />
+                    </button>
                   </div>
                   <div style={{ fontSize: 10, color: "#6B7C93", marginTop: 2, whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis", maxWidth: 120 }}>{pair.name}</div>
                 </div>
 
                 {/* Last price */}
-                <div style={{ width: 90, textAlign: "right" as const }}>
+                <div className="orax-market-price-column" style={{ width: 90, textAlign: "right" as const }}>
                   <div style={{ fontSize: 13, fontWeight: 700, color: "#EAECEF", fontFamily: "monospace" }}>{pair.price}</div>
-                  <div style={{ fontSize: 10, color: "#6B7C93", marginTop: 2 }}>${pair.price}</div>
                 </div>
 
                 {/* 24h change badge */}
-                <div style={{ width: 80, display: "flex", justifyContent: "flex-end" }}>
+                <div className="orax-market-change-column" style={{ width: 80, display: "flex", justifyContent: "flex-end" }}>
                   <div style={{ minWidth: 64, height: 30, borderRadius: 6, background: pair.pos ? "#16C784" : "#F6465D", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", fontFamily: "'Plus Jakarta Sans',sans-serif" }}>{pair.chg}%</span>
                   </div>
                 </div>
               </motion.div>
             ))}
+            {visibleRwaPairs.length === 0 && <div style={{ padding: "22px 8px", textAlign: "center", color: "#8B93A7", fontSize: 12 }}>No {activeMarketTab.toLowerCase()} sample pairs are available in {activeQuote} yet.</div>}
 
             {/* ── View All Markets ── */}
             <div style={{ display: "flex", justifyContent: "center", padding: "18px 0 4px" }}>
@@ -988,9 +978,9 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
 
           {/* ── MARKET QUICK ACTIONS (2×4 icon grid — mirrors Exchange) ── */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }} style={{ padding: "24px 0 0" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px 8px" }}>
+            <div className="orax-home-actions-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px 8px" }}>
               {MARKET_QUICK_ACTIONS.map(action => (
-                <motion.button key={action.label} whileHover={{ y: -2 }} whileTap={{ scale: 0.95 }}
+                <motion.button className="orax-home-action" key={action.label} whileHover={{ y: -2 }} whileTap={{ scale: 0.95 }}
                   onClick={() => {
                     if (action.kycRequired && !isVerified) { setKycModalFeature(action.label); setKycModalOpen(true); return; }
                     if (action.marketCat) { setMarketCategory(action.marketCat); }

@@ -56,20 +56,21 @@ export default function Navbar({ hideMobileMenu = false }: { hideMobileMenu?: bo
             </Show>
           </div>
 
-          {!hideMobileMenu && <button className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#6a7f99] hover:text-white" onClick={() => setOpen(!open)} aria-label="Open navigation menu">
+          {!hideMobileMenu && <button className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#6a7f99] hover:text-white" onClick={() => setOpen(!open)} aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="orax-mobile-navigation">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>}
         </div>
       </div>
 
       {open && (
-        <div className="md:hidden bg-[#070e1a] border-t border-[#C9A84C]/10 px-4 py-3 space-y-2">
+        <div id="orax-mobile-navigation" className="md:hidden bg-[#070e1a] border-t border-[#C9A84C]/10 px-4 py-3 space-y-2">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="block text-sm text-[#6a7f99] hover:text-[#C9A84C] py-1.5" onClick={() => setOpen(false)}>{link.label}</Link>
+            <Link key={link.href} href={link.href} className="block text-sm text-[#6a7f99] hover:text-[#C9A84C] py-3" onClick={() => setOpen(false)}>{link.label}</Link>
           ))}
           <div className="pt-2 border-t border-[#1e3a5f] space-y-2">
             <Show when="signed-out">
-              <Link href="/sign-in" onClick={() => setOpen(false)}><Button variant="outline" size="sm" className="w-full border-[#C9A84C]/30 text-[#C9A84C] text-xs">Sign In</Button></Link>
+              <Link href="/sign-in" onClick={() => setOpen(false)}><Button variant="outline" size="sm" className="h-11 w-full border-[#C9A84C]/30 text-[#C9A84C] text-xs">Sign In</Button></Link>
+              <Link href="/sign-up" onClick={() => setOpen(false)}><Button size="sm" className="h-11 w-full bg-[#C9A84C] hover:bg-[#e8c060] text-[#0a1220] font-bold text-xs">Get Started</Button></Link>
             </Show>
             <Show when="signed-in">
               <Link href="/wallet" onClick={() => setOpen(false)}><Button variant="ghost" size="sm" className="w-full text-[#6a7f99] text-xs gap-1.5"><Wallet className="h-3.5 w-3.5" /> My Wallet</Button></Link>

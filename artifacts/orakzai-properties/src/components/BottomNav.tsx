@@ -48,8 +48,9 @@ function NavTab({
 }) {
   return (
     <Link href={href} style={{ flex: 1 }}>
-      <button
-        aria-label={label}
+        <button
+          aria-label={label}
+          aria-current={active ? "page" : undefined}
         style={{
           width: "100%",
           display: "flex",
@@ -83,7 +84,7 @@ function NavTab({
           <Icon
             size={20}
             style={{
-              color: active ? "#D4AF37" : "rgba(255,255,255,0.35)",
+              color: active ? "#D4AF37" : "rgba(255,255,255,0.58)",
               transition: "color 0.2s",
               strokeWidth: active ? 2.2 : 1.8,
             }}
@@ -93,7 +94,7 @@ function NavTab({
           style={{
             fontSize: 10,
             fontWeight: active ? 700 : 500,
-            color: active ? "#D4AF37" : "rgba(255,255,255,0.35)",
+            color: active ? "#D4AF37" : "rgba(255,255,255,0.58)",
             letterSpacing: active ? "0.02em" : "0.01em",
             transition: "color 0.2s, font-weight 0.2s",
             fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -136,6 +137,8 @@ export default function BottomNav() {
 
   return (
     <nav
+      className="orax-bottom-nav"
+      aria-label="Primary navigation"
       style={{
         position: "fixed",
         bottom: 0,
