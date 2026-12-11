@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useUser } from "@/contexts/AuthContext";
-import { submitKYC } from "@/lib/supabase";
+import { getProfile, submitKYC } from "@/lib/supabase";
 
 const GOLD = "#D4AF37";
 const BG = "#050505";
@@ -393,14 +393,14 @@ function Step1IDDocument({ data, onChange }: { data: any; onChange: (k: string, 
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <FileUploadZone
           label="Front Side"
-          hint="JPG, PNG or PDF · Max 10MB"
+          hint="JPG, PNG or PDF · Max 4MB"
           file={data.docFront ?? null}
           onFile={(f) => onChange("docFront", f)}
         />
         {data.docType !== "passport" && (
           <FileUploadZone
             label="Back Side"
-            hint="JPG, PNG or PDF · Max 10MB"
+            hint="JPG, PNG or PDF · Max 4MB"
             file={data.docBack ?? null}
             onFile={(f) => onChange("docBack", f)}
           />
@@ -522,7 +522,7 @@ function Step3AddressProof({ data, onChange }: { data: any; onChange: (k: string
 
       <FileUploadZone
         label="Address Proof Document"
-        hint="JPG, PNG or PDF · Max 10MB · Issued within 3 months"
+        hint="JPG, PNG or PDF · Max 4MB · Issued within 3 months"
         file={data.addressDoc ?? null}
         onFile={(f) => onChange("addressDoc", f)}
       />
@@ -692,13 +692,24 @@ function KYCStatusBanner({ status }: { status: KYCStatus }) {
 }
 
 export default function KYC() {
-  const { user, supabaseUser, isSupabaseReady } = useUser();
+  const { user } = useUser();
   const [, setLocation] = useLocation();
   const [step, setStep] = useState<Step>(0);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [kycStatus, setKycStatus] = useState<KYCStatus>("not_started");
+  const [statusLoading, setStatusLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    if (!user) { setStatusLoading(false); return; }
+    setStatusLoading(true);
+    void getProfile(user.uid).then((profile) => {
+      if (active && profile?.kyc_status) setKycStatus(profile.kyc_status);
+    }).finally(() => { if (active) setStatusLoading(false); });
+    return () => { active = false; };
+  }, [user]);
 
   const [personalData, setPersonalData] = useState<Record<string, string>>({});
   const [docData, setDocData] = useState<Record<string, any>>({ docType: "cnic" });
@@ -723,10 +734,6 @@ export default function KYC() {
       setSubmitError("Please sign in before submitting KYC.");
       return;
     }
-    if (!isSupabaseReady || !supabaseUser) {
-      setSubmitError("Secure verification session is still loading. Please wait a moment and try again.");
-      return;
-    }
     const docFront = docData.docFront as File | undefined;
     const docBack = docData.docBack as File | undefined;
     const selfie = selfieData.selfie as File | undefined;
@@ -738,11 +745,7 @@ export default function KYC() {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const email = user.primaryEmailAddress?.emailAddress ?? "";
       const ok = await submitKYC(
-        user.uid,
-        supabaseUser.id,
-        email,
         personalData,
         docData.docType ?? "cnic",
         addressData.addressDocType ?? "",
@@ -761,6 +764,22 @@ export default function KYC() {
       setSubmitting(false);
     }
   };
+
+  if (statusLoading) {
+    return <div style={{ minHeight: "100dvh", display: "grid", placeItems: "center", background: BG, color: GOLD, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Loading your verification status…</div>;
+  }
+
+  if (kycStatus === "pending_review" || kycStatus === "approved") {
+    const approved = kycStatus === "approved";
+    return <div style={{ minHeight: "100dvh", display: "grid", placeItems: "center", background: BG, color: "#f1f5f9", padding: 24, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+      <div style={{ maxWidth: 440, width: "100%", padding: 24, borderRadius: 20, background: "rgba(255,255,255,0.03)", border: `1px solid ${approved ? "rgba(16,185,129,.3)" : "rgba(245,158,11,.3)"}`, textAlign: "center" }}>
+        {approved ? <CheckCircle2 size={42} color="#10b981" /> : <Clock size={42} color="#f59e0b" />}
+        <h1 style={{ fontSize: 22, margin: "14px 0 8px" }}>{approved ? "KYC Approved" : "Application Under Review"}</h1>
+        <p style={{ color: "rgba(255,255,255,.62)", fontSize: 14, lineHeight: 1.7, marginBottom: 20 }}>{approved ? "Your account is verified and all KYC-restricted features are now available." : "Your documents have been sent to the Orax verification team. Restricted features will unlock automatically after approval."}</p>
+        <Link href="/profile"><button style={{ width: "100%", minHeight: 48, border: 0, borderRadius: 12, background: GOLD, color: BG, fontWeight: 800, fontSize: 14 }}>Return to Profile</button></Link>
+      </div>
+    </div>;
+  }
 
   if (submitted) {
     return (

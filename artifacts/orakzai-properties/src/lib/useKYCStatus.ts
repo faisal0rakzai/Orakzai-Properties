@@ -8,15 +8,27 @@ export function useKYCStatus() {
   const [loading, setLoading] = useState(true);
 
   const fetchStatus = useCallback(async () => {
-    if (!user) { setLoading(false); return; }
+    if (!user) { setKycStatus("not_started"); setLoading(false); return; }
     const profile = await getProfile(user.uid);
     if (profile) setKycStatus(profile.kyc_status);
     setLoading(false);
   }, [user]);
 
   useEffect(() => {
-    if (isLoaded) fetchStatus();
-  }, [isLoaded, fetchStatus]);
+    if (!isLoaded) return;
+    setKycStatus("not_started");
+    setLoading(!!user);
+    void fetchStatus();
+    const interval = window.setInterval(() => { void fetchStatus(); }, 30_000);
+    const onFocus = () => { if (document.visibilityState === "visible") void fetchStatus(); };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
+    };
+  }, [isLoaded, fetchStatus, user]);
 
   const isVerified = kycStatus === "approved";
   const isPending = kycStatus === "pending_review";

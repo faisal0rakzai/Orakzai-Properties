@@ -28,18 +28,22 @@ export interface Profile {
   source_of_funds?: string;
   doc_type?: string;
   address_doc_type?: string;
+  document_urls?: Record<string, string>;
   created_at?: string;
   updated_at?: string;
 }
 
 export async function getProfile(userId: string): Promise<Profile | null> {
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("clerk_user_id", userId)
-    .maybeSingle();
-  if (error) { console.error("getProfile error:", error); return null; }
-  return data as Profile | null;
+  try {
+    const token = await getFirebaseIdToken();
+    const response = await fetch("/api/kyc", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+    if (!response.ok) return null;
+    const body = await response.json() as { profile?: Profile | null };
+    return body.profile ?? null;
+  } catch (error) {
+    console.error("getProfile error:", error);
+    return null;
+  }
 }
 
 export async function upsertProfile(profile: Partial<Profile> & { clerk_user_id: string }): Promise<Profile | null> {
@@ -65,7 +69,7 @@ export type KYCDocuments = {
 };
 
 async function prepareKYCDocument(file: File): Promise<File> {
-  const maxBytes = 10 * 1024 * 1024;
+  const maxBytes = 4 * 1024 * 1024;
   if (!file || file.size === 0) throw new Error("Selected KYC document is empty.");
   const type = file.type || (file.name.toLowerCase().endsWith(".png") ? "image/png" : file.name.toLowerCase().endsWith(".jpg") || file.name.toLowerCase().endsWith(".jpeg") ? "image/jpeg" : "application/pdf");
   const allowed = ["image/jpeg", "image/png", "application/pdf"];
@@ -86,70 +90,55 @@ async function prepareKYCDocument(file: File): Promise<File> {
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.84));
     if (blob) file = new File([blob], file.name.replace(/\.(png|jpe?g)$/i, ".jpg"), { type: "image/jpeg" });
   }
-  if (file.size > maxBytes) throw new Error(`${file.name} is larger than 10MB. Please choose a smaller document image.`);
+  if (file.size > maxBytes) throw new Error(`${file.name} is larger than 4MB. Please choose a smaller document image or PDF.`);
   return file;
 }
 
-export async function uploadKYCDocument(file: File, supabaseUserId: string, kind: string): Promise<string> {
+export async function uploadKYCDocument(file: File, kind: string): Promise<string> {
   const prepared = await prepareKYCDocument(file);
-  const safeName = prepared.name.toLowerCase().replace(/[^a-z0-9.\-_]+/g, "-");
-  const randomId = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const path = `${supabaseUserId}/${kind}-${randomId}-${safeName}`;
-  const uploadBody = await prepared.arrayBuffer();
-  const { error } = await supabase.storage.from("verification-documents").upload(path, uploadBody, {
-    cacheControl: "3600",
-    contentType: prepared.type,
-    upsert: false,
+  const token = await getFirebaseIdToken();
+  const response = await fetch(`/api/kyc?action=upload&kind=${encodeURIComponent(kind)}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": prepared.type, "X-File-Name": prepared.name },
+    body: prepared,
   });
-  if (error) throw new Error(`KYC document upload failed (${kind}): ${error.message}`);
-  return path;
+  const body = await response.json().catch(() => ({})) as { path?: string; error?: string };
+  if (!response.ok || !body.path) throw new Error(body.error || `KYC document upload failed (${kind}).`);
+  return body.path;
 }
 
 export async function submitKYC(
-  firebaseUserId: string,
-  supabaseUserId: string,
-  email: string,
   personalData: Record<string, string>,
   docType: string,
   addressDocType: string,
   documents: KYCDocuments,
 ): Promise<boolean> {
+  const token = await getFirebaseIdToken();
   const documentUrls: Record<string, string> = {};
-  documentUrls.docFront = await uploadKYCDocument(documents.docFront, supabaseUserId, "id-front");
-  if (documents.docBack) documentUrls.docBack = await uploadKYCDocument(documents.docBack, supabaseUserId, "id-back");
-  documentUrls.selfie = await uploadKYCDocument(documents.selfie, supabaseUserId, "selfie");
-  documentUrls.addressDoc = await uploadKYCDocument(documents.addressDoc, supabaseUserId, "address-proof");
+  documentUrls.docFront = await uploadKYCDocument(documents.docFront, "id-front");
+  if (documents.docBack) documentUrls.docBack = await uploadKYCDocument(documents.docBack, "id-back");
+  documentUrls.selfie = await uploadKYCDocument(documents.selfie, "selfie");
+  documentUrls.addressDoc = await uploadKYCDocument(documents.addressDoc, "address-proof");
 
-  const { error } = await supabase.from("profiles").upsert({
-    clerk_user_id: firebaseUserId,
-    supabase_user_id: supabaseUserId,
-    email,
-    full_name: personalData.fullName,
-    father_name: personalData.fatherName,
-    cnic: personalData.cnic,
-    dob: personalData.dob,
-    phone: personalData.phone,
-    address: personalData.address,
-    city: personalData.city,
-    country: personalData.country,
-    occupation: personalData.occupation,
-    source_of_funds: personalData.sourceOfFunds,
-    doc_type: docType,
-    address_doc_type: addressDocType,
-    document_urls: documentUrls,
-    kyc_status: "pending_review",
-    kyc_submitted_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  }, { onConflict: "clerk_user_id" });
-  if (error) throw new Error(`KYC record submission failed: ${error.message}`);
-  return true;
+  const response = await fetch("/api/kyc?action=submit", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ personal: personalData, docType, addressDocType, documentUrls }),
+  });
+  const body = await response.json().catch(() => ({})) as { profile?: Profile; error?: string };
+  if (!response.ok) throw new Error(body.error || "KYC record submission failed.");
+  return body.profile?.kyc_status === "pending_review" || response.ok;
+}
+
+async function getFirebaseIdToken(forceRefresh = false): Promise<string> {
+  const { auth } = await import("@/lib/firebase");
+  const currentUser = auth.currentUser;
+  if (!currentUser) throw new Error("Your sign-in session is unavailable. Please sign in again.");
+  return currentUser.getIdToken(forceRefresh);
 }
 
 async function getFirebaseAdminToken(): Promise<string> {
-  const { auth } = await import("@/lib/firebase");
-  const currentUser = auth.currentUser;
-  if (!currentUser) throw new Error("Admin session is not available");
-  return currentUser.getIdToken(true);
+  return getFirebaseIdToken(true);
 }
 
 export async function getAdminKYCProfiles(): Promise<Profile[]> {

@@ -17,7 +17,7 @@ const AMBER = "#F59E0B";
 const FG = "#EAECEF";
 const DIM = "#848E9C";
 
-const ADMIN_EMAIL = "faisal@orakzaibond.com";
+const ADMIN_EMAIL = "imorakzai1122@gmail.com";
 
 const STATUS_CONFIG: Record<KYCStatus, { label: string; color: string; bg: string }> = {
   not_started: { label: "Not Started", color: DIM, bg: "rgba(132,142,156,0.1)" },
@@ -122,6 +122,20 @@ function DetailDrawer({ profile: p, onClose, onApprove, onReject, loading }: Det
               </div>
             ))}
           </div>
+
+          {p.document_urls && Object.entries(p.document_urls).length > 0 && (
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ color: GOLD, fontSize: 10, fontWeight: 800, letterSpacing: ".1em", marginBottom: 8 }}>SUBMITTED DOCUMENTS</div>
+              <div style={{ display: "grid", gap: 8 }}>
+                {Object.entries(p.document_urls).map(([kind, url]) => (
+                  <a key={kind} href={url} target="_blank" rel="noreferrer" style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "11px 12px", borderRadius: 9, background: BG, border: `1px solid ${BORD}`, color: FG, textDecoration: "none", fontSize: 12 }}>
+                    <span style={{ textTransform: "capitalize" }}>{kind.replace(/[-_]/g, " ")}</span><span style={{ color: GOLD, fontWeight: 700 }}>Open secure file ↗</span>
+                  </a>
+                ))}
+              </div>
+              <div style={{ color: DIM, fontSize: 10, marginTop: 6 }}>Secure links expire after one hour.</div>
+            </div>
+          )}
 
           {/* Action buttons */}
           {p.kyc_status === "pending_review" && (
