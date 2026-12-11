@@ -210,6 +210,8 @@ html, body, #root {
 .orax-countdown-track {
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
 }
 
 .orax-countdown-card {
@@ -228,12 +230,6 @@ html, body, #root {
 
 .orax-market-change-column {
   flex: 0 0 80px;
-}
-
-.orax-demo-project-note {
-  color: #748092;
-  font-size: 9px;
-  font-weight: 500;
 }
 
 .orax-bottom-nav {

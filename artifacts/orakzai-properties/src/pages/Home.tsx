@@ -3,12 +3,12 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
   import { useLocation } from "wouter";
   import { motion, AnimatePresence } from "framer-motion";
   import {
-    Search, Bell, User, ChevronDown, Plus, LayoutList, Home as HomeIcon,
+    Search, User, ChevronDown, Plus, LayoutList, Home as HomeIcon,
     Building2, KeyRound, BarChart3, HardHat, Wrench, MapPin, TrendingUp, TrendingDown,
     Heart, ArrowRight, ShieldCheck, Bed, Bath, Maximize2, X, Mic, Sparkles,
     Globe, Activity, DollarSign, Layers, Star, ChevronRight, Wallet,
     RefreshCw, Lock, Map, Brain, BarChart2, Users, Award, Target,
-    Eye, EyeOff, QrCode, MessageCircle, Flame, Zap, Clock, ChevronUp,
+    Eye, EyeOff, QrCode, MessageCircle, Flame, Zap, ChevronUp,
     Gift, Users2, Coins, Bot, Grid3x3, MoreHorizontal,
     ArrowLeftRight, Rocket, Landmark,
   } from "lucide-react";
@@ -113,11 +113,11 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
   ];
 
   const COUNTDOWN_PROJECTS = [
-    { name: "AZAN SMART CITY", symbol: "ASC", logo: "🏙️", endsIn: "02:14:35", status: "Pre-Launch", color: GOLD },
-    { name: "DHA ISLAMABAD PLOTS", symbol: "DHAISB", logo: "🏡", endsIn: "08:42:11", status: "Live", color: "#10b981" },
-    { name: "ORAX TOWER", symbol: "OTF", logo: "🏢", endsIn: "1d 04:30:00", status: "Funding", color: "#06b6d4" },
-    { name: "PALM ESTATES DUBAI", symbol: "PED", logo: "🌴", endsIn: "3d 12:00:00", status: "Upcoming", color: "#8b5cf6" },
-    { name: "ISTANBUL LUXURY VILLA", symbol: "ILV", logo: "🕌", endsIn: "5d 00:00:00", status: "Upcoming", color: "#f97316" },
+    { name: "AZAN SMART CITY", symbol: "ASC", logo: "🏙️", status: "Pre-Launch", color: GOLD },
+    { name: "DHA ISLAMABAD PLOTS", symbol: "DHAISB", logo: "🏡", status: "Live", color: "#10b981" },
+    { name: "ORAX TOWER", symbol: "OTF", logo: "🏢", status: "Funding", color: "#06b6d4" },
+    { name: "PALM ESTATES DUBAI", symbol: "PED", logo: "🌴", status: "Upcoming", color: "#8b5cf6" },
+    { name: "ISTANBUL LUXURY VILLA", symbol: "ILV", logo: "🕌", status: "Upcoming", color: "#f97316" },
   ];
 
   const MARKET_PULSE_DATA = [
@@ -158,6 +158,12 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
   ];
 
   const TRENDING = ["ASC/USDT", "OKBOND/USDT", "DHA9/USDT", "Top Gainers", "RWA Tokens"];
+  const SEARCH_PLACEHOLDERS = [
+    "Search properties, areas, projects…",
+    "Search token pairs, RWAs, and assets…",
+    "Search ASC, OKBOND, DHA plots…",
+    "Search listings, locations, and agencies…",
+  ];
 
   function AnimatedCounter({ value, prefix = "", suffix = "", decimals = 0 }: { value: number; prefix?: string; suffix?: string; decimals?: number }) {
     const [display, setDisplay] = useState(0);
@@ -446,6 +452,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
     const [activeMarketTab, setActiveMarketTab] = useState("Hot");
     const [marketCategory, setMarketCategory] = useState("Buy");
     const [search, setSearch] = useState("");
+    const [searchPlaceholderIndex, setSearchPlaceholderIndex] = useState(0);
     const [searchFocused, setSearchFocused] = useState(false);
     const [savedIds, setSavedIds] = useState<Set<number>>(new Set());
     const [kycModalOpen, setKycModalOpen] = useState(false);
@@ -454,7 +461,6 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
     const [dbProperties, setDbProperties] = useState<Property[]>([]);
     const [loadingDb, setLoadingDb] = useState(false);
     const [headerScrolled, setHeaderScrolled] = useState(false);
-    const [notifOpen, setNotifOpen] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [balanceVisible, setBalanceVisible] = useState(true);
     const [walletBalance, setWalletBalance] = useState(0);
@@ -467,6 +473,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
     const [activeQuote, setActiveQuote] = useState("USDT");
   const searchInputRef = useRef<HTMLInputElement>(null);
   const countdownTrackRef = useRef<HTMLDivElement>(null);
+  const countdownAutoPauseUntilRef = useRef(0);
 
     useEffect(() => {
       const fn = () => setHeaderScrolled(window.scrollY > 30);
@@ -478,6 +485,28 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
       const t = setInterval(() => setAiInsightIndex(i => (i + 1) % AI_INSIGHTS.length), 4200);
       return () => clearInterval(t);
     }, []);
+
+    useEffect(() => {
+      if (search || searchFocused) return;
+      const timer = window.setInterval(() => {
+        setSearchPlaceholderIndex(index => (index + 1) % SEARCH_PLACEHOLDERS.length);
+      }, 2000);
+      return () => window.clearInterval(timer);
+    }, [search, searchFocused]);
+
+    useEffect(() => {
+      if (headerTab !== "exchange") return;
+      const timer = window.setInterval(() => {
+        const track = countdownTrackRef.current;
+        if (!track || Date.now() < countdownAutoPauseUntilRef.current) return;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 2) return;
+        const nextIndex = (countdownActive + 1) % COUNTDOWN_PROJECTS.length;
+        setCountdownActive(nextIndex);
+        track.scrollTo({ left: maxScroll * nextIndex / (COUNTDOWN_PROJECTS.length - 1), behavior: "smooth" });
+      }, 2000);
+      return () => window.clearInterval(timer);
+    }, [countdownActive, headerTab]);
 
     /* Pull reactive wallet from AppStore; fall back to direct engine read */
     const { wallet: storeWallet } = useAppStore();
@@ -621,32 +650,10 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
                 style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center" }}>
                 <Search size={19} color="#EAECEF" />
               </motion.button>
-              <div style={{ position: "relative" }}>
-                <motion.button className="orax-home-header-action" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.92 }} onClick={() => { setNotifOpen(v => !v); setMenuOpen(false); }}
-                  style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", position: "relative" }}>
-                  <Bell size={19} color="#EAECEF" />
-                  <span style={{ position: "absolute", top: -2, right: -2, width: 7, height: 7, borderRadius: "50%", background: GOLD, border: "1.5px solid #040b14" }} />
-                </motion.button>
-                <AnimatePresence>
-                  {notifOpen && (
-                    <motion.div initial={{ opacity: 0, y: 8, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                      style={{ position: "absolute", right: 0, top: 34, width: 285, background: "#04080F", border: `1px solid ${BORDER_GOLD}`, borderRadius: 16, zIndex: 100, boxShadow: "0 24px 60px rgba(0,0,0,0.75)", overflow: "hidden" }}>
-                      <div style={{ padding: "12px 16px", borderBottom: `1px solid ${BORDER}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <span style={{ fontWeight: 700, fontSize: 13 }}>Notifications</span>
-                        <button onClick={() => setNotifOpen(false)} style={{ background: "none", border: "none", cursor: "pointer" }}><X size={14} color="#8B93A7" /></button>
-                      </div>
-                      {["New listing: Dubai Marina 3-bed", "Azan Smart City Phase 1 update", "Orax Tower funding 62%", "Price alert: DHA Phase 6 plot"].map((n, i) => (
-                        <motion.div key={i} whileHover={{ background: "rgba(255,255,255,0.04)" }} onClick={() => { setLocation("/notifications"); setNotifOpen(false); }}
-                          style={{ padding: "12px 16px", borderBottom: `1px solid ${BORDER}`, cursor: "pointer", display: "flex", alignItems: "flex-start", gap: 10 }}>
-                          <span style={{ width: 6, height: 6, borderRadius: "50%", background: GOLD, flexShrink: 0, marginTop: 4 }} />
-                          <span style={{ color: "#A0AABA", fontSize: 12, lineHeight: 1.4 }}>{n}</span>
-                        </motion.div>
-                      ))}
-                      <div onClick={() => { setLocation("/notifications"); setNotifOpen(false); }} style={{ padding: "10px 16px", textAlign: "center" as const, cursor: "pointer", color: GOLD, fontSize: 12, fontWeight: 700 }}>View All</div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+              <motion.button className="orax-home-header-action" aria-label="Open Hub / Notifications" title="Hub / Notifications" whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.94 }} onClick={() => setLocation("/notifications")}
+                style={{ background: "rgba(255,255,255,0.045)", border: `1px solid ${BORDER}`, cursor: "pointer", padding: 0, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 11 }}>
+                <MessageCircle size={19} color="#EAECEF" strokeWidth={1.8} />
+              </motion.button>
             </div>
           </div>
 
@@ -753,7 +760,7 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
               style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,255,255,0.05)", border: `1px solid ${searchFocused ? BORDER_GOLD : BORDER}`, borderRadius: 14, padding: "0 16px", height: 48, transition: "border-color 0.2s" }}>
               <Search size={16} color={searchFocused ? GOLD : "#8B93A7"} />
               <input ref={searchInputRef} value={search} onChange={e => setSearch(e.target.value)} onFocus={() => setSearchFocused(true)} onBlur={() => setSearchFocused(false)}
-                placeholder="Search token pairs, RWAs, projects (e.g. ASC, OKBOND)…"
+                placeholder={SEARCH_PLACEHOLDERS[searchPlaceholderIndex]}
                 style={{ flex: 1, background: "none", border: "none", outline: "none", color: "#F5F5F5", fontSize: 14, fontFamily: "'Plus Jakarta Sans',sans-serif", minWidth: 0 }} />
               {search && <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} onClick={() => setSearch("")} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, flexShrink: 0 }}><X size={13} color="#8B93A7" /></motion.button>}
             </motion.div>
@@ -798,20 +805,19 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <Zap size={14} color={GOLD} />
                   <span style={{ fontSize: 13, fontWeight: 700, color: "#EAECEF" }}>Upcoming Projects</span>
-                  <span className="orax-demo-project-note">sample schedules</span>
                   </div>
-                <button onClick={() => setLocation("/invest")}
+                <button onClick={() => setLocation("/launchpad?status=upcoming")}
                   style={{ background: "none", border: "none", cursor: "pointer", color: "#8B93A7", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }}>
                   More <ChevronRight size={12} />
                 </button>
               </div>
 
               {/* Scrollable countdown cards */}
-              <div className="orax-countdown-track" ref={countdownTrackRef} onScroll={event => { const track = event.currentTarget; const maxScroll = track.scrollWidth - track.clientWidth; if (maxScroll > 0) setCountdownActive(Math.round((track.scrollLeft / maxScroll) * (COUNTDOWN_PROJECTS.length - 1))); }} style={{ display: "flex", gap: 10, overflowX: "auto", scrollbarWidth: "none" as const, paddingBottom: 4 }}>
+              <div className="orax-countdown-track" ref={countdownTrackRef} onPointerDown={() => { countdownAutoPauseUntilRef.current = Date.now() + 4000; }} onWheel={() => { countdownAutoPauseUntilRef.current = Date.now() + 4000; }} onScroll={event => { const track = event.currentTarget; const maxScroll = track.scrollWidth - track.clientWidth; if (maxScroll > 0) setCountdownActive(Math.round((track.scrollLeft / maxScroll) * (COUNTDOWN_PROJECTS.length - 1))); }} style={{ display: "flex", gap: 10, overflowX: "auto", scrollbarWidth: "none" as const, paddingBottom: 4, touchAction: "pan-x", WebkitOverflowScrolling: "touch" }}>
                 {COUNTDOWN_PROJECTS.map((proj, i) => (
                   <motion.div className="orax-countdown-card" key={proj.symbol} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
                     onClick={() => setLocation("/invest")}
-                    style={{ flexShrink: 0, width: 165, background: i === countdownActive ? `${proj.color}10` : "rgba(255,255,255,0.03)", border: `1px solid ${i === countdownActive ? `${proj.color}30` : BORDER}`, borderRadius: 14, padding: "12px 14px", cursor: "pointer" }}>
+                    style={{ flexShrink: 0, width: 190, background: i === countdownActive ? `${proj.color}10` : "rgba(255,255,255,0.03)", border: `1px solid ${i === countdownActive ? `${proj.color}30` : BORDER}`, borderRadius: 14, padding: "14px 15px", cursor: "pointer" }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
                         <div style={{ width: 32, height: 32, borderRadius: 10, background: `${proj.color}15`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>{proj.logo}</div>
@@ -820,10 +826,6 @@ import { useProfilePhoto } from "@/hooks/useProfilePhoto";
                           <div style={{ fontSize: 9, color: "#8B93A7", marginTop: 1 }}>{proj.name.split(" ").slice(0, 2).join(" ")}</div>
                         </div>
                       </div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 6 }}>
-                      <Clock size={10} color="#8B93A7" />
-                      <span style={{ fontSize: 12, fontWeight: 800, color: "#EAECEF", fontVariantNumeric: "tabular-nums" }}>{proj.endsIn}</span>
                     </div>
                     <div style={{ padding: "3px 8px", borderRadius: 20, background: `${proj.color}20`, display: "inline-flex" }}>
                       <span style={{ fontSize: 10, color: proj.color, fontWeight: 700 }}>{proj.status}</span>

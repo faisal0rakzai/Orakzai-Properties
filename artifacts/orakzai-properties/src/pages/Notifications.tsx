@@ -68,12 +68,15 @@ function NotificationPage() {
             <div>
               <div className="inline-flex items-center gap-2 bg-[#C9A84C]/10 border border-[#C9A84C]/25 rounded-full px-3 py-1 mb-3">
                 <Bell className="w-3 h-3 text-[#C9A84C]" />
-                <span className="text-[10px] font-medium text-[#C9A84C] tracking-wider uppercase">Alert Center</span>
+                <span className="text-[10px] font-medium text-[#C9A84C] tracking-wider uppercase">Hub / Notifications</span>
               </div>
-              <h1 className="font-serif text-3xl font-bold text-white">Sovereign Alerts</h1>
+              <h1 className="font-serif text-3xl font-bold text-white">Notifications</h1>
               <p className="text-[#4a6080] text-sm mt-1">
                 {unread > 0 ? `${unread} unread notification${unread !== 1 ? "s" : ""}` : "All caught up"}
               </p>
+              <Link href="/hub" className="inline-flex mt-2 text-xs font-semibold text-[#C9A84C] hover:text-[#e8c060]">
+                Open Hub feed →
+              </Link>
             </div>
             <div className="flex items-center gap-2 mt-2">
               {unread > 0 && (
