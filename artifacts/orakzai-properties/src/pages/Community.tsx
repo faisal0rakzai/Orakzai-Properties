@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import {
   BadgeCheck,
@@ -8,6 +8,7 @@ import {
   Check,
   CheckCircle2,
   Coins,
+  ImagePlus,
   MessageCircle,
   MoreHorizontal,
   Pin,
@@ -115,68 +116,40 @@ const seedPosts: FeedPost[] = [
 ];
 
 const rooms = [
-  {
-    title: "Property Lounge",
-    topic: "PROPERTY · LIVE DISCUSSION",
-    members: ["Faisal", "Sana", "Hamza", "Ayesha"],
-    count: 12,
-  },
-  {
-    title: "Talking VC",
-    topic: "FOUNDERS · INVESTORS",
-    members: ["Orax", "Raza", "Zara", "Ali"],
-    count: 7,
-  },
-  {
-    title: "RWA Builders",
-    topic: "TOKENIZATION · RESEARCH",
-    members: ["Faisal", "Noor", "Hadi", "Mina"],
-    count: 18,
-  },
+  { title: "Property Lounge", topic: "PROPERTY · LIVE DISCUSSION", members: ["Faisal", "Sana", "Hamza", "Ayesha"], count: 12 },
+  { title: "Talking VC", topic: "FOUNDERS · INVESTORS", members: ["Orax", "Raza", "Zara", "Ali"], count: 7 },
+  { title: "RWA Builders", topic: "TOKENIZATION · RESEARCH", members: ["Faisal", "Noor", "Hadi", "Mina"], count: 18 },
 ];
 
 const suggestedPeople = [
-  { name: "Sana Malik", role: "Property analyst", tone: "from-[#d4af37] to-[#80601b]" },
-  { name: "Hamza Khan", role: "RWA community member", tone: "from-[#f0cf72] to-[#806d39]" },
-  { name: "Ayesha Noor", role: "Real-estate investor", tone: "from-[#c9a84c] to-[#5f4b21]" },
+  { name: "Sana Malik", role: "Property analyst", tone: "from-[#C5A34B] to-[#80601b]" },
+  { name: "Hamza Khan", role: "RWA community member", tone: "from-[#b89c55] to-[#62522b]" },
+  { name: "Ayesha Noor", role: "Real-estate investor", tone: "from-[#a58c4b] to-[#514323]" },
 ];
 
 function initials(name: string) {
   return name.split(" ").map(part => part[0]).slice(0, 2).join("").toUpperCase();
 }
 
-function Avatar({
-  name,
-  photo,
-  size = "h-11 w-11",
-}: {
-  name: string;
-  photo?: string | null;
-  size?: string;
-}) {
+function Avatar({ name, photo, size = "h-11 w-11" }: { name: string; photo?: string | null; size?: string }) {
   return (
-    <div className={`${size} relative shrink-0 overflow-hidden rounded-full border border-[#C9A84C]/45 bg-gradient-to-br from-[#3a3018] to-[#11151c]`}>
-      {photo && <img src={photo} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-35" />}
-      <span className="relative z-10 grid h-full w-full place-items-center text-[11px] font-bold tracking-wide text-[#F0D889]">{initials(name)}</span>
+    <div className={`${size} relative grid shrink-0 place-items-center overflow-hidden rounded-full border border-[#343a42] bg-[#20252c]`} aria-label={name}>
+      {photo && <img src={photo} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
+      <span className="relative z-10 text-[11px] font-semibold tracking-wide text-[#d9c78e]">{initials(name)}</span>
     </div>
   );
 }
 
 function InsightCard({ metric }: { metric: NonNullable<FeedPost["metric"]> }) {
   return (
-    <div className="mt-3 rounded-xl border border-[#2b3440] bg-[#101316] px-3 py-3">
+    <div className="rounded-xl border border-[#242A32] bg-[#0d1116] px-3.5 py-3 sm:px-4">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#8995a8]">{metric.label}</p>
-          <p className="mt-1 text-lg font-bold tracking-tight text-white">{metric.value}</p>
-          <p className="mt-1 text-[10px] text-[#D4AF37]">{metric.detail}</p>
+          <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#9299A4]">{metric.label}</p>
+          <p className="mt-1 text-lg font-semibold tracking-tight text-[#F5F5F5]">{metric.value}</p>
+          <p className="mt-1 text-[10px] leading-relaxed text-[#9299A4]">{metric.detail}</p>
         </div>
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#C9A84C]/10 text-[#C9A84C]"><TrendingUp size={18} /></div>
-      </div>
-      <div className="mt-3 flex h-8 items-end gap-1 opacity-80" aria-hidden="true">
-        {[12, 18, 14, 22, 17, 27, 21, 31, 25, 35, 29, 39].map((height, index) => (
-          <span key={index} className="flex-1 rounded-t-sm bg-[#C9A84C]" style={{ height: `${height}px` }} />
-        ))}
+        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#C5A34B]/10 text-[#C5A34B]"><TrendingUp size={17} /></div>
       </div>
     </div>
   );
@@ -184,9 +157,9 @@ function InsightCard({ metric }: { metric: NonNullable<FeedPost["metric"]> }) {
 
 function RoomAvatar({ name }: { name: string }) {
   return (
-    <div className="flex w-10 shrink-0 flex-col items-center gap-1">
-      <Avatar name={name} size="h-9 w-9" />
-      <span className="max-w-10 truncate text-[9px] font-medium text-[#c5c9cf]">{name}</span>
+    <div className="flex shrink-0 items-center gap-1.5">
+      <Avatar name={name} size="h-6 w-6" />
+      <span className="max-w-[70px] truncate text-[10px] text-[#9299A4]">{name}</span>
     </div>
   );
 }
@@ -194,10 +167,12 @@ function RoomAvatar({ name }: { name: string }) {
 export default function Community() {
   const profilePhoto = useProfilePhoto();
   const [, nav] = useLocation();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [tab, setTab] = useState<Tab>("For You");
   const [query, setQuery] = useState("");
   const [composer, setComposer] = useState("");
   const [composerOpen, setComposerOpen] = useState(false);
+  const [composerMedia, setComposerMedia] = useState<string | null>(null);
   const [posts, setPosts] = useState(seedPosts);
   const [liked, setLiked] = useState<string[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
@@ -211,7 +186,7 @@ export default function Community() {
   const [openMenuFor, setOpenMenuFor] = useState<string | null>(null);
   const [followedPeople, setFollowedPeople] = useState<string[]>([]);
 
-  const filtered = useMemo(() => posts.filter((post) => {
+  const filtered = useMemo(() => posts.filter(post => {
     const searchMatch = !query.trim() || `${post.author} ${post.title} ${post.body} ${post.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase());
     const tabMatch = tab === "For You"
       || (tab === "Following" && followed.includes(post.author))
@@ -225,9 +200,9 @@ export default function Community() {
   };
 
   const publish = () => {
-    if (!composer.trim()) {
+    if (!composer.trim() && !composerMedia) {
       setComposerOpen(true);
-      setInlineStatus("Write a market insight before publishing.");
+      setInlineStatus("Add a note or an image before publishing.");
       return;
     }
     setPosts(current => [{
@@ -241,14 +216,28 @@ export default function Community() {
       body: composer.trim(),
       tags: ["#OraxHub"],
       photo: profilePhoto || "/avatar-faisal-round.png",
+      media: composerMedia || undefined,
       likes: 0,
       comments: 0,
       reposts: 0,
     }, ...current]);
     setComposer("");
+    setComposerMedia(null);
     setComposerOpen(false);
     setInlineStatus("Your post is now on the Hub feed.");
     setTab("For You");
+  };
+
+  const attachImage = (file?: File) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setInlineStatus("Choose an image file to attach.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => setComposerMedia(typeof reader.result === "string" ? reader.result : null);
+    reader.readAsDataURL(file);
+    setComposerOpen(true);
   };
 
   const copyPostLink = (id: string) => {
@@ -258,124 +247,143 @@ export default function Community() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#05080e] pb-28 font-sans antialiased text-white">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070b11]/95 text-white backdrop-blur-xl">
-        <div className="relative mx-auto flex h-16 w-full max-w-2xl items-center gap-1.5 px-3 sm:gap-2 sm:px-4">
-          <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/[0.08] bg-[#141920] px-3 focus-within:border-[#C9A84C]/60">
-            <Search size={19} className="shrink-0 text-[#a5a9ae]" />
-            <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search Hub" aria-label="Search Hub" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-[#a5a9ae]" />
-            {query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")} className="text-gray-400 hover:text-white"><X size={15} /></button>}
-          </label>
-          <button type="button" aria-label="Find people" title="Find people" onClick={() => { setPeopleOpen(value => !value); setCalendarOpen(false); }} className={`grid h-9 w-8 shrink-0 place-items-center rounded-xl transition-colors ${peopleOpen ? "bg-[#C9A84C]/10 text-[#C9A84C]" : "text-[#C9A84C] hover:bg-white/5"}`}><UserPlus size={20} strokeWidth={2.2} /></button>
-          <button type="button" aria-label="Community calendar" title="Community calendar" onClick={() => { setCalendarOpen(value => !value); setPeopleOpen(false); }} className={`grid h-9 w-8 shrink-0 place-items-center rounded-xl transition-colors ${calendarOpen ? "bg-[#C9A84C]/10 text-[#C9A84C]" : "text-[#C9A84C] hover:bg-white/5"}`}><CalendarDays size={20} strokeWidth={2.1} /></button>
-          <button type="button" aria-label="Hub notifications" title="Hub notifications" onClick={() => nav("/notifications")} className="relative grid h-9 w-8 shrink-0 place-items-center rounded-xl text-[#C9A84C] transition-colors hover:bg-white/5"><Bell size={20} strokeWidth={2.1} /><span className="absolute right-0.5 top-0.5 h-1.5 w-1.5 rounded-full bg-[#C9A84C]" /></button>
-          <button type="button" aria-label="Open profile" title="Profile" onClick={() => nav("/profile-center")} className="ml-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#C9A84C]/55 bg-[#202629]">
-            <Avatar name="Faisal Orax" photo={profilePhoto || "/avatar-faisal-round.png"} size="h-8 w-8" />
+    <div className="min-h-screen overflow-x-hidden bg-[#080A0D] pb-4 font-sans antialiased text-[#F5F5F5]">
+      <header className="sticky top-0 z-50 border-b border-[#242A32] bg-[#080A0D]/95 backdrop-blur-xl">
+        <div className="relative mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-3 sm:gap-4 sm:px-5">
+          <button type="button" onClick={() => nav("/hub")} aria-label="ORAX Hub home" className="flex shrink-0 items-center gap-2 rounded-lg px-1 text-left">
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#C5A34B]/35 bg-[#C5A34B]/10 text-sm font-bold text-[#C5A34B]">O</span>
+            <span className="hidden sm:block"><span className="block text-[12px] font-bold tracking-[0.12em]">ORAX</span><span className="block text-[9px] text-[#9299A4]">Network</span></span>
           </button>
-
+          <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg border border-[#242A32] bg-[#11151B] px-3 transition-colors focus-within:border-[#C5A34B]/60 sm:max-w-xl">
+            <Search size={17} className="shrink-0 text-[#9299A4]" />
+            <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search the network" aria-label="Search Hub" className="min-w-0 flex-1 bg-transparent text-[13px] text-[#F5F5F5] outline-none placeholder:text-[#9299A4]" />
+            {query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")} className="text-[#9299A4] hover:text-white"><X size={15} /></button>}
+          </label>
+          <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+            <button type="button" aria-label="Discover people" title="Discover people" onClick={() => { setPeopleOpen(value => !value); setCalendarOpen(false); }} className={`grid h-9 w-8 place-items-center rounded-lg transition-colors sm:w-9 ${peopleOpen ? "bg-[#171C23] text-[#C5A34B]" : "text-[#9299A4] hover:bg-[#171C23] hover:text-[#F5F5F5]"}`}><UserPlus size={18} /></button>
+            <button type="button" aria-label="Community calendar" title="Community calendar" onClick={() => { setCalendarOpen(value => !value); setPeopleOpen(false); }} className={`grid h-9 w-8 place-items-center rounded-lg transition-colors sm:w-9 ${calendarOpen ? "bg-[#171C23] text-[#C5A34B]" : "text-[#9299A4] hover:bg-[#171C23] hover:text-[#F5F5F5]"}`}><CalendarDays size={18} /></button>
+            <button type="button" aria-label="Hub notifications" title="Hub notifications" onClick={() => nav("/notifications")} className="relative grid h-9 w-8 place-items-center rounded-lg text-[#9299A4] transition-colors hover:bg-[#171C23] hover:text-[#F5F5F5] sm:w-9"><Bell size={18} /><span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#C5A34B]" /></button>
+            <button type="button" aria-label="Open profile" title="Profile" onClick={() => nav("/profile-center")} className="ml-1 rounded-full ring-1 ring-[#343a42] transition hover:ring-[#C5A34B]/60"><Avatar name="Faisal Orax" photo={profilePhoto || "/avatar-faisal-round.png"} size="h-8 w-8" /></button>
+          </div>
           {peopleOpen && (
-            <div className="absolute right-14 top-[58px] z-[70] w-[min(330px,calc(100vw-24px))] rounded-2xl border border-[#C9A84C]/20 bg-[#141820] p-4 shadow-2xl shadow-black/70">
-              <div className="mb-3 flex items-center justify-between"><div><p className="text-sm font-bold">People to follow</p><p className="mt-0.5 text-[10px] text-gray-400">Meet the Orax community</p></div><button type="button" aria-label="Close suggestions" onClick={() => setPeopleOpen(false)} className="rounded-lg p-1 text-gray-400 hover:bg-white/5"><X size={16} /></button></div>
+            <div className="absolute right-12 top-[58px] z-[70] w-[min(330px,calc(100vw-24px))] rounded-xl border border-[#242A32] bg-[#11151B] p-4 shadow-xl sm:right-16">
+              <div className="mb-3 flex items-center justify-between"><div><p className="text-sm font-semibold">Discover people</p><p className="mt-0.5 text-[10px] text-[#9299A4]">Connect with the Orax community</p></div><button type="button" aria-label="Close suggestions" onClick={() => setPeopleOpen(false)} className="rounded-lg p-1 text-[#9299A4] hover:bg-[#171C23]"><X size={16} /></button></div>
               <div className="space-y-2">
                 {suggestedPeople.map(person => {
                   const isFollowed = followedPeople.includes(person.name);
-                  return <div key={person.name} className="flex items-center gap-2.5 rounded-xl bg-white/[0.035] p-2.5"><div className={`grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br ${person.tone} text-[10px] font-bold text-white`}>{initials(person.name)}</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{person.name}</p><p className="truncate text-[10px] text-gray-400">{person.role}</p></div><button type="button" onClick={() => toggle(followedPeople, setFollowedPeople, person.name)} className={`rounded-lg px-2.5 py-1.5 text-[10px] font-bold ${isFollowed ? "bg-[#C9A84C]/10 text-[#C9A84C]" : "bg-[#C9A84C] text-black"}`}>{isFollowed ? "Following" : "Follow"}</button></div>;
+                  return <div key={person.name} className="flex items-center gap-2.5 rounded-lg bg-[#171C23] p-2.5"><div className={`grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br ${person.tone} text-[10px] font-semibold text-white`}>{initials(person.name)}</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{person.name}</p><p className="truncate text-[10px] text-[#9299A4]">{person.role}</p></div><button type="button" onClick={() => toggle(followedPeople, setFollowedPeople, person.name)} className={`rounded-lg px-2.5 py-1.5 text-[10px] font-semibold ${isFollowed ? "border border-[#343a42] text-[#9299A4]" : "bg-[#C5A34B] text-[#080A0D]"}`}>{isFollowed ? "Following" : "Follow"}</button></div>;
                 })}
               </div>
             </div>
           )}
-
           {calendarOpen && (
-            <div className="absolute right-12 top-[58px] z-[70] w-[min(300px,calc(100vw-24px))] rounded-2xl border border-[#C9A84C]/20 bg-[#141820] p-4 shadow-2xl shadow-black/70">
-              <div className="flex items-start justify-between gap-3"><div><p className="text-sm font-bold">Community calendar</p><p className="mt-1 text-[11px] leading-relaxed text-gray-400">There are no community events scheduled right now.</p></div><button type="button" aria-label="Close calendar" onClick={() => setCalendarOpen(false)} className="rounded-lg p-1 text-gray-400 hover:bg-white/5"><X size={16} /></button></div>
-              <button type="button" onClick={() => { setComposerOpen(true); setCalendarOpen(false); document.getElementById("hub-composer")?.scrollIntoView({ behavior: "smooth", block: "center" }); }} className="mt-3 w-full rounded-xl border border-[#C9A84C]/25 bg-[#C9A84C]/10 px-3 py-2 text-xs font-semibold text-[#C9A84C]">Start a community post</button>
+            <div className="absolute right-10 top-[58px] z-[70] w-[min(300px,calc(100vw-24px))] rounded-xl border border-[#242A32] bg-[#11151B] p-4 shadow-xl sm:right-12">
+              <div className="flex items-start justify-between gap-3"><div><p className="text-sm font-semibold">Community calendar</p><p className="mt-1 text-[11px] leading-relaxed text-[#9299A4]">There are no community events scheduled right now.</p></div><button type="button" aria-label="Close calendar" onClick={() => setCalendarOpen(false)} className="rounded-lg p-1 text-[#9299A4] hover:bg-[#171C23]"><X size={16} /></button></div>
+              <button type="button" onClick={() => { setComposerOpen(true); setCalendarOpen(false); document.getElementById("hub-composer")?.scrollIntoView({ behavior: "smooth", block: "center" }); }} className="mt-3 w-full rounded-lg border border-[#343a42] bg-[#171C23] px-3 py-2 text-xs font-semibold text-[#F5F5F5] hover:border-[#C5A34B]/50">Start a community post</button>
             </div>
           )}
         </div>
       </header>
 
-      <nav aria-label="Hub feed categories" className="sticky top-16 z-40 border-b border-white/10 bg-[#070b11]">
-        <div className="mx-auto flex max-w-2xl items-stretch justify-between overflow-x-auto px-2 sm:px-4">
-          {tabs.map(item => (
-            <button key={item} type="button" onClick={() => setTab(item)} aria-pressed={tab === item} className={`relative min-w-[82px] flex-1 whitespace-nowrap px-3 py-4 text-[13px] font-bold transition-colors sm:min-w-[110px] ${tab === item ? "text-white" : "text-[#85888d] hover:text-gray-200"}`}>
-              {item}
-              {tab === item && <span className="absolute bottom-0 left-0 right-0 h-[4px] rounded-t-full bg-[#C9A84C] shadow-[0_0_12px_rgba(201,168,76,0.28)]" />}
-            </button>
-          ))}
+      <nav aria-label="Hub feed categories" className="sticky top-16 z-40 border-b border-[#242A32] bg-[#080A0D]/95 backdrop-blur-lg">
+        <div className="mx-auto flex max-w-6xl items-stretch px-2 sm:px-5">
+          {tabs.map(item => <button key={item} type="button" onClick={() => setTab(item)} aria-pressed={tab === item} className={`relative min-w-0 flex-1 px-2 py-3.5 text-[12px] font-semibold transition-colors sm:flex-none sm:px-6 ${tab === item ? "text-[#F5F5F5]" : "text-[#9299A4] hover:text-[#F5F5F5]"}`}>
+            {item}{tab === item && <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-[#C5A34B] sm:left-6 sm:right-6" />}
+          </button>)}
         </div>
       </nav>
 
-      <main className="mx-auto w-full max-w-2xl px-4 sm:px-5" style={{ paddingBottom: "calc(176px + env(safe-area-inset-bottom))" }}>
-        <section aria-label="Community rooms" className="pt-4">
-          <div className="mb-3 flex items-center justify-between px-1"><div><p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#C9A84C]">Orakzai network</p><h1 className="mt-1 text-[15px] font-bold">Communities to explore</h1></div><span className="rounded-full border border-white/10 px-2.5 py-1 text-[9px] font-semibold text-gray-400">{rooms.length} SPACES</span></div>
-          <div className="scrollbar-none flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch", touchAction: "pan-x" }}>
-            {rooms.map(room => (
-              <article key={room.title} className="min-w-[260px] snap-start rounded-2xl border border-[#C9A84C]/25 bg-[#12171d] p-3 shadow-[0_6px_20px_rgba(201,168,76,0.06)] sm:min-w-[280px]">
-                <div className="mb-3"><div className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#C9A84C]" /><span className="text-[8px] font-bold tracking-[0.12em] text-[#C9A84C]">{room.topic}</span></div><h2 className="mt-1 text-[15px] font-bold tracking-tight">{room.title}</h2></div>
-                <div className="flex items-center gap-2.5">
-                  {room.members.map(member => <RoomAvatar key={`${room.title}-${member}`} name={member} />)}
-                  <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#C9A84C]/50 text-xs font-bold text-[#C9A84C]">+{room.count}</div>
-                </div>
-              </article>
-            ))}
+      <main className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-5 px-3 pb-[calc(104px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-6 lg:grid-cols-[minmax(0,1fr)_304px] lg:gap-7">
+        <section aria-label="Community feed" className="order-1 min-w-0">
+          <div className="mb-4 px-0.5">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C5A34B]">ORAX · PROFESSIONAL NETWORK</p>
+            <h1 className="mt-1 text-[19px] font-semibold tracking-tight text-[#F5F5F5] sm:text-[21px]">Hub</h1>
+            <p className="mt-1 text-[12px] text-[#9299A4]">Property, markets and real-world assets.</p>
           </div>
-        </section>
 
-        <section id="hub-composer" className="my-3 rounded-2xl border border-white/[0.08] bg-[#141920] p-3">
-          <div className="flex items-center gap-3"><Avatar name="Faisal Orax" photo={profilePhoto || "/avatar-faisal-round.png"} size="h-9 w-9" />
-            {composerOpen ? <textarea autoFocus value={composer} onChange={event => setComposer(event.target.value)} rows={2} placeholder="Share a market insight, property update, or RWA idea..." className="min-w-0 flex-1 resize-none bg-transparent text-sm text-white outline-none placeholder:text-gray-500" /> : <button type="button" onClick={() => setComposerOpen(true)} className="min-w-0 flex-1 text-left text-sm text-gray-400">Share a market insight or property update...</button>}
-            <button type="button" onClick={publish} className="shrink-0 rounded-xl bg-[#C9A84C] px-4 py-2 text-xs font-extrabold text-black transition-colors hover:bg-[#E0C36A]">Post</button>
+          <section id="hub-composer" className="mb-4 rounded-xl border border-[#242A32] bg-[#11151B] p-3.5 sm:p-4">
+            <div className="flex items-start gap-3">
+              <Avatar name="Faisal Orax" photo={profilePhoto || "/avatar-faisal-round.png"} size="h-9 w-9" />
+              <div className="min-w-0 flex-1">
+                {composerOpen ? <textarea autoFocus value={composer} onChange={event => setComposer(event.target.value)} rows={3} placeholder="Share a market insight or property update..." className="min-h-[76px] w-full resize-y bg-transparent py-1 text-[13px] leading-relaxed text-[#F5F5F5] outline-none placeholder:text-[#9299A4]" /> : <button type="button" onClick={() => setComposerOpen(true)} className="w-full py-2 text-left text-[13px] text-[#9299A4] hover:text-[#F5F5F5]">Share a market insight or property update...</button>}
+                {composerMedia && <div className="relative mt-2 inline-block"><img src={composerMedia} alt="Selected post attachment" className="max-h-40 max-w-full rounded-lg border border-[#242A32] object-cover" /><button type="button" aria-label="Remove attached image" onClick={() => setComposerMedia(null)} className="absolute right-1 top-1 rounded-full bg-black/70 p-1 text-white"><X size={14} /></button></div>}
+                {(composerOpen || composerMedia) && <div className="mt-2 flex items-center justify-between border-t border-[#242A32] pt-2.5">
+                  <div className="flex items-center gap-2"><input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={event => attachImage(event.target.files?.[0])} /><button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] font-medium text-[#9299A4] hover:bg-[#171C23] hover:text-[#C5A34B]"><ImagePlus size={15} /> Add image</button><span className="hidden text-[10px] text-[#9299A4] sm:inline">Share a considered, useful update.</span></div>
+                  <div className="flex items-center gap-2"><button type="button" onClick={() => { setComposerOpen(false); setComposer(""); setComposerMedia(null); }} className="rounded-md px-2 py-1.5 text-[10px] font-medium text-[#9299A4] hover:text-white">Cancel</button><button type="button" onClick={publish} className="rounded-lg bg-[#C5A34B] px-3.5 py-2 text-[11px] font-semibold text-[#080A0D] transition-colors hover:bg-[#d3b765]">Publish</button></div>
+                </div>}
+              </div>
+            </div>
+          </section>
+
+          <div className="mb-2 flex items-center justify-between px-0.5">
+            <div><h2 className="text-[14px] font-semibold text-[#F5F5F5]">{tab === "For You" ? "Your network feed" : tab === "Following" ? "Following" : tab === "Recent" ? "Recent updates" : "Network news"}</h2><p className="mt-0.5 text-[10px] text-[#9299A4]">{filtered.length} {filtered.length === 1 ? "update" : "updates"}</p></div>
+            <span className="text-[10px] text-[#9299A4]">Latest activity</span>
           </div>
-          {composerOpen && <div className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-2.5"><span className="text-[10px] text-gray-500">Keep posts useful, respectful, and transparent.</span><button type="button" onClick={() => { setComposerOpen(false); setComposer(""); }} className="text-[10px] font-semibold text-gray-400 hover:text-white">Cancel</button></div>}
-        </section>
 
-        <div className="mb-3 flex items-center justify-between px-1"><div><h2 className="text-sm font-bold">{tab === "For You" ? "Your community feed" : tab === "Following" ? "People you follow" : tab === "Recent" ? "Recent posts" : "Community news"}</h2><p className="mt-0.5 text-[10px] text-gray-500">Property, markets, and real-world assets</p></div><span className="text-[10px] text-gray-500">{filtered.length} posts</span></div>
-
-        <section aria-label={`${tab} posts`} className="flex flex-col gap-3.5 pb-8">
-          {filtered.map(post => {
-            const isLiked = liked.includes(post.id);
-            const isSaved = saved.includes(post.id);
-            const isFollowed = followed.includes(post.author);
-            const isExpanded = expandedPosts.includes(post.id);
-            const isCommenting = commenting.includes(post.id);
-            return (
-              <article id={post.id} key={post.id} onClick={() => setExpandedPosts(current => current.includes(post.id) ? current.filter(id => id !== post.id) : [...current, post.id])} className="min-w-0 cursor-pointer space-y-3 overflow-hidden rounded-[20px] border border-white/[0.07] bg-[#141920] p-4 shadow-[0_8px_28px_rgba(0,0,0,0.18)] transition-colors active:bg-[#202223] sm:p-5">
-                <div className="flex min-w-0 items-start gap-3">
-                  <div className="relative shrink-0"><Avatar name={post.author} photo={post.photo} size="h-11 w-11" /></div>
-                  <div className="min-w-0 flex-1 pt-0.5">
-                    <div className="flex min-w-0 items-center gap-1.5"><span className="truncate text-[15px] font-extrabold tracking-tight text-white">{post.author}</span>{post.official && <BadgeCheck size={15} className="shrink-0 text-[#C9A84C]" />}<span className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-[9px] font-semibold ${post.sentiment === "Bullish" ? "bg-emerald-400/10 text-emerald-400" : "bg-rose-400/10 text-rose-400"}`}>{post.sentiment}</span></div>
-                    <p className="mt-0.5 truncate text-[12px] text-gray-300">{post.role}</p>
-                    <p className="mt-0.5 text-[10px] text-gray-500">{post.time} · {post.influence}</p>
+          <section aria-label={`${tab} posts`} className="flex flex-col gap-2.5">
+            {filtered.map(post => {
+              const isLiked = liked.includes(post.id);
+              const isSaved = saved.includes(post.id);
+              const isFollowed = followed.includes(post.author);
+              const isExpanded = expandedPosts.includes(post.id);
+              const isCommenting = commenting.includes(post.id);
+              return <article id={post.id} key={post.id} className="min-w-0 overflow-hidden rounded-xl border border-[#242A32] bg-[#11151B] p-3.5 sm:p-4">
+                <div className="flex min-w-0 items-start gap-2.5">
+                  <Avatar name={post.author} photo={post.photo} size="h-10 w-10" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex min-w-0 items-center gap-1.5"><span className="truncate text-[13px] font-semibold text-[#F5F5F5]">{post.author}</span>{post.official && <BadgeCheck size={14} className="shrink-0 text-[#C5A34B]" aria-label="Verified organization" />}<span className={`ml-auto shrink-0 rounded px-1.5 py-0.5 text-[9px] font-medium ${post.sentiment === "Bullish" ? "bg-[#22B889]/10 text-[#22B889]" : "bg-[#E15D64]/10 text-[#E15D64]"}`}>{post.sentiment}</span></div>
+                    <p className="mt-0.5 truncate text-[11px] text-[#b1b7c0]">{post.role}</p>
+                    <p className="mt-0.5 text-[10px] text-[#9299A4]">{post.time} <span className="px-0.5">·</span> {post.influence}</p>
                   </div>
                   <div className="relative shrink-0">
-                    <button type="button" aria-label="Post options" onClick={event => { event.stopPropagation(); setOpenMenuFor(current => current === post.id ? null : post.id); }} className="rounded-lg p-1 text-[#C9A84C] hover:bg-white/5"><MoreHorizontal size={20} /></button>
-                    {openMenuFor === post.id && <div className="absolute right-0 top-8 z-20 w-40 overflow-hidden rounded-xl border border-white/10 bg-[#242729] p-1 shadow-xl"><button type="button" onClick={event => { event.stopPropagation(); toggle(saved, setSaved, post.id); setOpenMenuFor(null); }} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] text-gray-200 hover:bg-white/5"><Bookmark size={13} />{isSaved ? "Remove saved post" : "Save post"}</button><button type="button" onClick={event => { event.stopPropagation(); copyPostLink(post.id); }} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] text-gray-200 hover:bg-white/5"><Share2 size={13} />Copy post link</button></div>}
+                    <button type="button" aria-label="Post options" onClick={() => setOpenMenuFor(current => current === post.id ? null : post.id)} className="rounded-md p-1 text-[#9299A4] hover:bg-[#171C23] hover:text-white"><MoreHorizontal size={18} /></button>
+                    {openMenuFor === post.id && <div className="absolute right-0 top-8 z-20 w-40 overflow-hidden rounded-lg border border-[#242A32] bg-[#171C23] p-1 shadow-xl"><button type="button" onClick={() => { toggle(saved, setSaved, post.id); setOpenMenuFor(null); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[11px] text-[#F5F5F5] hover:bg-white/5"><Bookmark size={13} />{isSaved ? "Remove saved post" : "Save post"}</button><button type="button" onClick={() => copyPostLink(post.id)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[11px] text-[#F5F5F5] hover:bg-white/5"><Share2 size={13} />Copy post link</button></div>}
                   </div>
                 </div>
-                {post.official && <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#C9A84C]/10 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#C9A84C]"><Pin size={11} /> Official announcement</div>}
-                <h3 className="text-[15px] font-bold leading-snug text-white sm:text-base">{post.title}</h3>
-                <p className="text-[14px] leading-[1.65] text-[#d1d3d5]">{isExpanded ? post.body : `${post.body.slice(0, 220)}${post.body.length > 220 ? "..." : ""}`}{!isExpanded && post.body.length > 220 && <span className="font-semibold text-[#C9A84C]"> Read all</span>}</p>
-                {post.symbols && <div className="flex flex-wrap gap-2">{post.symbols.map(symbol => <span key={symbol.label} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${symbol.tone === "green" ? "bg-emerald-400/10 text-emerald-400" : symbol.tone === "red" ? "bg-rose-400/10 text-rose-400" : "bg-[#C9A84C]/10 text-[#D4AF37]"}`}><span>{symbol.label}</span><span className="opacity-80">{symbol.value}</span></span>)}</div>}
-                {post.media && <div className="max-w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#0e1011]"><img src={post.media} alt={`${post.author} post media`} className={`block h-44 w-full max-w-full ${post.official ? "object-contain p-6" : "object-cover"}`} /></div>}
-                {!post.media && post.metric && <InsightCard metric={post.metric} />}
-                <div className="flex flex-wrap gap-x-2.5 gap-y-1">{post.tags.map(tag => <span key={tag} className="text-[11px] font-semibold text-[#C9A84C]">{tag}</span>)}</div>
-                {isExpanded && <div className="rounded-xl border border-white/[0.07] bg-black/30 p-3 text-[11px] leading-relaxed text-gray-400"><span className="font-bold text-[#C9A84C]">Market context</span><p className="mt-1">Review official documents, settlement information, and risk disclosures before making an investment decision.</p></div>}
-                <div className="grid grid-cols-4 gap-1 border-t border-white/[0.08] pt-3 text-xs text-gray-300">
-                  <button type="button" onClick={event => { event.stopPropagation(); toggle(liked, setLiked, post.id); }} className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg py-1.5 hover:bg-white/[0.04] hover:text-[#C9A84C] ${isLiked ? "text-[#C9A84C]" : ""}`} aria-label="Like post"><ThumbsUp size={17} />{post.likes + (isLiked ? 1 : 0)}</button>
-                  <button type="button" onClick={event => { event.stopPropagation(); toggle(commenting, setCommenting, post.id); }} className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg py-1.5 hover:bg-white/[0.04] hover:text-[#C9A84C] ${isCommenting ? "text-[#C9A84C]" : ""}`} aria-label="Comment on post"><MessageCircle size={17} />{post.comments}</button>
-                  <button type="button" onClick={event => { event.stopPropagation(); setInlineStatus("Token tipping is not enabled for this post yet."); }} className="flex min-w-0 items-center justify-center gap-1.5 rounded-lg py-1.5 hover:bg-white/[0.04] hover:text-amber-300" aria-label="Send a token tip"><Coins size={17} className="text-amber-300" /><span className="hidden sm:inline">Tip</span></button>
-                  <button type="button" onClick={event => { event.stopPropagation(); navigator.clipboard?.writeText(`${window.location.origin}/hub#${post.id}`); setInlineStatus("Post link copied."); }} className="flex min-w-0 items-center justify-center gap-1.5 rounded-lg py-1.5 hover:bg-white/[0.04] hover:text-[#C9A84C]" aria-label="Share post"><Share2 size={17} /></button>
+                {post.official && <div className="mt-3 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#C5A34B]"><Pin size={11} /> Official announcement</div>}
+                <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#F5F5F5]">{post.title}</h3>
+                <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-[1.6] text-[#c5c9cf]">{isExpanded ? post.body : `${post.body.slice(0, 220)}${post.body.length > 220 ? "…" : ""}`}{!isExpanded && post.body.length > 220 && <button type="button" onClick={() => toggle(expandedPosts, setExpandedPosts, post.id)} className="ml-1 font-medium text-[#C5A34B]">Read more</button>}</p>
+                {post.symbols && <div className="mt-3 flex flex-wrap gap-1.5">{post.symbols.filter(symbol => symbol.value !== post.metric?.value).map(symbol => <span key={symbol.label} className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10px] font-medium ${symbol.tone === "green" ? "border-[#22B889]/20 bg-[#22B889]/[0.06] text-[#22B889]" : symbol.tone === "red" ? "border-[#E15D64]/20 bg-[#E15D64]/[0.06] text-[#E15D64]" : "border-[#343a42] bg-[#171C23] text-[#d4c28a]"}`}><span>{symbol.label}</span><span className="text-current/80">{symbol.value}</span></span>)}</div>}
+                {post.media && <div className="mt-3 overflow-hidden rounded-lg border border-[#242A32] bg-[#080A0D]"><img src={post.media} alt={`${post.author} post attachment`} className="block max-h-72 w-full object-cover" /></div>}
+                {!post.media && post.metric && <div className="mt-3"><InsightCard metric={post.metric} /></div>}
+                {post.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1">{post.tags.map(tag => <span key={tag} className="text-[10px] font-medium text-[#C5A34B]">{tag}</span>)}</div>}
+                {isExpanded && <div className="mt-3 rounded-lg border border-[#242A32] bg-[#0d1116] p-3 text-[11px] leading-relaxed text-[#9299A4]"><span className="font-semibold text-[#c5c9cf]">Due diligence</span><p className="mt-1">Review official documents, settlement information, and risk disclosures before making an investment decision.</p></div>}
+                <div className="mt-3 grid grid-cols-4 border-t border-[#242A32] pt-2">
+                  <button type="button" onClick={() => toggle(liked, setLiked, post.id)} className={`flex items-center justify-center gap-1.5 rounded-md py-2 text-[10px] text-[#9299A4] transition-colors hover:bg-[#171C23] hover:text-[#C5A34B] ${isLiked ? "text-[#C5A34B]" : ""}`} aria-label="Like post"><ThumbsUp size={15} />{post.likes + (isLiked ? 1 : 0)}</button>
+                  <button type="button" onClick={() => toggle(commenting, setCommenting, post.id)} className={`flex items-center justify-center gap-1.5 rounded-md py-2 text-[10px] text-[#9299A4] transition-colors hover:bg-[#171C23] hover:text-[#C5A34B] ${isCommenting ? "text-[#C5A34B]" : ""}`} aria-label="Comment on post"><MessageCircle size={15} />{post.comments}</button>
+                  <button type="button" onClick={() => setInlineStatus("Token tipping is not enabled for this post yet.")} className="flex items-center justify-center gap-1.5 rounded-md py-2 text-[10px] text-[#9299A4] transition-colors hover:bg-[#171C23] hover:text-[#C5A34B]" aria-label="Send a token tip"><Coins size={15} /><span>Tip</span></button>
+                  <button type="button" onClick={() => copyPostLink(post.id)} className="flex items-center justify-center gap-1.5 rounded-md py-2 text-[10px] text-[#9299A4] transition-colors hover:bg-[#171C23] hover:text-[#C5A34B]" aria-label="Share post"><Share2 size={15} /><span>Share</span></button>
                 </div>
-                {isCommenting && <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-black/30 p-2" onClick={event => event.stopPropagation()}><input value={commentDraft[post.id] || ""} onChange={event => setCommentDraft(current => ({ ...current, [post.id]: event.target.value }))} placeholder="Write a thoughtful reply..." className="min-w-0 flex-1 bg-transparent px-1 text-xs text-white outline-none placeholder:text-gray-500" /><button type="button" onClick={() => { setCommentDraft(current => ({ ...current, [post.id]: "" })); setCommenting(current => current.filter(id => id !== post.id)); setInlineStatus("Reply added to the conversation."); }} className="rounded-lg bg-[#C9A84C] px-3 py-1.5 text-[10px] font-bold text-black">Send</button></div>}
-                <div className="flex items-center justify-between border-t border-white/[0.04] pt-2.5"><span className="text-[9px] text-gray-500">{post.reposts.toLocaleString()} community shares</span><button type="button" onClick={event => { event.stopPropagation(); toggle(followed, setFollowed, post.author); }} className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold ${isFollowed ? "text-[#C9A84C]" : "text-gray-400 hover:text-white"}`}>{isFollowed ? <><Check size={12} /> Following</> : "+ Follow author"}</button></div>
-              </article>
-            );
-          })}
+                {isCommenting && <div className="mt-2 flex items-center gap-2 rounded-lg border border-[#242A32] bg-[#0d1116] p-2"><input value={commentDraft[post.id] || ""} onChange={event => setCommentDraft(current => ({ ...current, [post.id]: event.target.value }))} placeholder="Write a thoughtful reply..." className="min-w-0 flex-1 bg-transparent px-1 text-xs text-[#F5F5F5] outline-none placeholder:text-[#9299A4]" /><button type="button" onClick={() => { setCommentDraft(current => ({ ...current, [post.id]: "" })); setCommenting(current => current.filter(id => id !== post.id)); setInlineStatus("Reply added to the conversation."); }} className="rounded-md bg-[#C5A34B] px-3 py-1.5 text-[10px] font-semibold text-[#080A0D]">Send</button></div>}
+                <div className="mt-1 flex items-center justify-between gap-2"><span className="text-[9px] text-[#9299A4]">{post.reposts.toLocaleString()} shares</span><button type="button" onClick={() => toggle(followed, setFollowed, post.author)} className={`flex items-center gap-1 rounded-md px-2 py-1.5 text-[10px] font-medium ${isFollowed ? "text-[#C5A34B]" : "text-[#9299A4] hover:text-[#F5F5F5]"}`}>{isFollowed ? <><Check size={12} /> Following</> : "+ Follow"}</button></div>
+              </article>;
+            })}
+          </section>
+
+          {!filtered.length && <div className="rounded-xl border border-[#242A32] bg-[#11151B] px-6 py-12 text-center"><div className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-[#171C23] text-[#9299A4]"><Search size={17} /></div><h3 className="mt-3 text-sm font-semibold">{query ? "No matching updates" : tab === "Following" ? "Your feed starts here" : "Nothing to show yet"}</h3><p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-[#9299A4]">{query ? "Try another name, project, or topic." : tab === "Following" ? "Follow community members to see their updates here." : "Share the first update with your network."}</p></div>}
+          {inlineStatus && <p role="status" className="mt-2 px-1 text-center text-[11px] text-[#C5A34B]">{inlineStatus}</p>}
+          <footer className="flex items-center justify-center gap-2 px-3 py-5 text-center text-[10px] text-[#9299A4]"><CheckCircle2 size={13} className="shrink-0 text-[#C5A34B]" />Official Orax Bond announcements are marked and sourced from the network.</footer>
         </section>
 
-        {!filtered.length && <div className="rounded-2xl border border-white/[0.07] bg-[#121414] px-6 py-14 text-center"><div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#C9A84C]/10 text-[#C9A84C]"><Search size={20} /></div><h3 className="mt-4 text-sm font-bold">{query ? "No matching posts" : tab === "Following" ? "Your feed starts here" : "Nothing to show yet"}</h3><p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-gray-500">{query ? "Try another name, project, or topic." : tab === "Following" ? "Follow community members to see their updates here." : "Check another Hub feed or share the first update."}</p></div>}
-        {inlineStatus && <p role="status" className="mx-1 mt-2 text-center text-[11px] text-[#D4AF37]">{inlineStatus}</p>}
-        <footer className="flex items-center justify-center gap-2 px-4 py-6 text-[10px] text-[#8995a8]"><CheckCircle2 size={13} className="text-[#C9A84C]" />Official Orax Bond announcements are marked and sourced from the network.</footer>
+        <aside aria-label="Network discovery" className="order-2 min-w-0 lg:sticky lg:top-[142px]">
+          <section aria-label="Communities" className="rounded-xl border border-[#242A32] bg-[#11151B] p-3.5 sm:p-4">
+            <div className="mb-3 flex items-center justify-between"><div><p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#C5A34B]">Discover</p><h2 className="mt-1 text-[14px] font-semibold">Communities</h2></div><span className="text-[10px] text-[#9299A4]">{rooms.length} spaces</span></div>
+            <div className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+              {rooms.map(room => (
+                <article key={room.title} className="w-[min(82vw,260px)] shrink-0 snap-start rounded-lg border border-[#242A32] bg-[#0d1116] p-3 lg:w-full">
+                  <p className="text-[8px] font-semibold uppercase tracking-[0.1em] text-[#9299A4]">{room.topic}</p>
+                  <h3 className="mt-1 text-[13px] font-semibold text-[#F5F5F5]">{room.title}</h3>
+                  <div className="mt-2 flex items-center gap-2 overflow-hidden">{room.members.slice(0, 3).map(member => <RoomAvatar key={`${room.title}-${member}`} name={member} />)}<span className="shrink-0 text-[9px] text-[#9299A4]">+{room.count}</span></div>
+                  <button type="button" onClick={() => setInlineStatus(`${room.title}: community conversations are not available yet.`)} className="mt-3 w-full rounded-md border border-[#343a42] px-2.5 py-1.5 text-[10px] font-semibold text-[#F5F5F5] transition-colors hover:border-[#C5A34B]/50 hover:text-[#C5A34B]">View community</button>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section className="mt-3 rounded-xl border border-[#242A32] bg-[#11151B] p-3.5 sm:p-4">
+            <h2 className="text-[12px] font-semibold">A better network starts with trust</h2>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-[#9299A4]">Review documentation and risk disclosures. Keep conversations transparent, useful and respectful.</p>
+          </section>
+        </aside>
       </main>
     </div>
   );
