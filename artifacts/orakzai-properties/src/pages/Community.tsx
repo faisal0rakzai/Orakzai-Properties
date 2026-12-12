@@ -388,5 +388,3 @@ export default function Community() {
     </div>
   );
 }
-
-export { seedPosts };
