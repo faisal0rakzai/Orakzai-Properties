@@ -57,6 +57,7 @@ const seedPosts: FeedPost[] = [
     tags: ["#OKBOND", "#RWAVaults", "#OraxBond"],
     photo: "/orakzai-bond-logo.png",
     symbols: [{ label: "OKBOND", value: "10.50% APY", tone: "gold" }, { label: "RWA", value: "Verified", tone: "green" }],
+    media: "/orakzai-bond-logo.png",
     official: true,
     metric: { label: "Phase II Vault", value: "10.50% APY", detail: "Review verified terms before participating" },
     likes: 428,
@@ -150,6 +151,11 @@ function InsightCard({ metric }: { metric: NonNullable<FeedPost["metric"]> }) {
           <p className="mt-1 text-[10px] leading-relaxed text-[#9299A4]">{metric.detail}</p>
         </div>
         <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#C5A34B]/10 text-[#C5A34B]"><TrendingUp size={17} /></div>
+      </div>
+      <div className="mt-3 flex h-5 items-end gap-1 opacity-65" aria-hidden="true">
+        {[12, 18, 14, 22, 17, 27, 21, 31, 25, 35, 29, 39].map((height, index) => (
+          <span key={index} className="flex-1 rounded-t-sm bg-[#C5A34B]" style={{ height: `${Math.round(height * 0.45)}px` }} />
+        ))}
       </div>
     </div>
   );
@@ -294,7 +300,7 @@ export default function Community() {
       </nav>
 
       <main className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-5 px-3 pb-[calc(104px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-6 lg:grid-cols-[minmax(0,1fr)_304px] lg:gap-7">
-        <section aria-label="Community feed" className="order-1 min-w-0">
+        <section aria-label="Community feed" className="order-2 min-w-0 lg:order-1">
           <div className="mb-4 px-0.5">
             <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C5A34B]">ORAX · PROFESSIONAL NETWORK</p>
             <h1 className="mt-1 text-[19px] font-semibold tracking-tight text-[#F5F5F5] sm:text-[21px]">Hub</h1>
@@ -344,8 +350,8 @@ export default function Community() {
                 <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#F5F5F5]">{post.title}</h3>
                 <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-[1.6] text-[#c5c9cf]">{isExpanded ? post.body : `${post.body.slice(0, 220)}${post.body.length > 220 ? "…" : ""}`}{!isExpanded && post.body.length > 220 && <button type="button" onClick={() => toggle(expandedPosts, setExpandedPosts, post.id)} className="ml-1 font-medium text-[#C5A34B]">Read more</button>}</p>
                 {post.symbols && <div className="mt-3 flex flex-wrap gap-1.5">{post.symbols.filter(symbol => symbol.value !== post.metric?.value).map(symbol => <span key={symbol.label} className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10px] font-medium ${symbol.tone === "green" ? "border-[#22B889]/20 bg-[#22B889]/[0.06] text-[#22B889]" : symbol.tone === "red" ? "border-[#E15D64]/20 bg-[#E15D64]/[0.06] text-[#E15D64]" : "border-[#343a42] bg-[#171C23] text-[#d4c28a]"}`}><span>{symbol.label}</span><span className="text-current/80">{symbol.value}</span></span>)}</div>}
-                {post.media && <div className="mt-3 overflow-hidden rounded-lg border border-[#242A32] bg-[#080A0D]"><img src={post.media} alt={`${post.author} post attachment`} className="block max-h-72 w-full object-cover" /></div>}
-                {!post.media && post.metric && <div className="mt-3"><InsightCard metric={post.metric} /></div>}
+                {post.media && <div className="mt-3 overflow-hidden rounded-lg border border-[#242A32] bg-[#080A0D]"><img src={post.media} alt={`${post.author} post attachment`} className={`block max-h-56 w-full ${post.official ? "object-contain p-5" : "object-cover"}`} /></div>}
+                {post.metric && <div className="mt-3"><InsightCard metric={post.metric} /></div>}
                 {post.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1">{post.tags.map(tag => <span key={tag} className="text-[10px] font-medium text-[#C5A34B]">{tag}</span>)}</div>}
                 {isExpanded && <div className="mt-3 rounded-lg border border-[#242A32] bg-[#0d1116] p-3 text-[11px] leading-relaxed text-[#9299A4]"><span className="font-semibold text-[#c5c9cf]">Due diligence</span><p className="mt-1">Review official documents, settlement information, and risk disclosures before making an investment decision.</p></div>}
                 <div className="mt-3 grid grid-cols-4 border-t border-[#242A32] pt-2">
@@ -365,9 +371,9 @@ export default function Community() {
           <footer className="flex items-center justify-center gap-2 px-3 py-5 text-center text-[10px] text-[#9299A4]"><CheckCircle2 size={13} className="shrink-0 text-[#C5A34B]" />Official Orax Bond announcements are marked and sourced from the network.</footer>
         </section>
 
-        <aside aria-label="Network discovery" className="order-2 min-w-0 lg:sticky lg:top-[142px]">
+        <aside aria-label="Network discovery" className="order-1 min-w-0 lg:sticky lg:top-[142px] lg:order-2">
           <section aria-label="Communities" className="rounded-xl border border-[#242A32] bg-[#11151B] p-3.5 sm:p-4">
-            <div className="mb-3 flex items-center justify-between"><div><p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#C5A34B]">Discover</p><h2 className="mt-1 text-[14px] font-semibold">Communities</h2></div><span className="text-[10px] text-[#9299A4]">{rooms.length} spaces</span></div>
+            <div className="mb-3 flex items-center justify-between"><div><p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#C5A34B]">Orakzai Network</p><h2 className="mt-1 text-[14px] font-semibold">Communities to explore</h2></div><span className="text-[10px] text-[#9299A4]">{rooms.length} spaces</span></div>
             <div className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
               {rooms.map(room => (
                 <article key={room.title} className="w-[min(82vw,260px)] shrink-0 snap-start rounded-lg border border-[#242A32] bg-[#0d1116] p-3 lg:w-full">
