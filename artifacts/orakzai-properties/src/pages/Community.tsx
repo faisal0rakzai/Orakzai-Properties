@@ -28,10 +28,10 @@ type FeedPost = {
   id: string;
   author: string;
   role: string;
-  influence: string;
-  title: string;
+  influence?: string;
+  title?: string;
   time: string;
-  sentiment: "Bullish" | "Bearish";
+  sentiment?: "Bullish" | "Bearish";
   body: string;
   tags: string[];
   photo?: string;
@@ -133,10 +133,10 @@ function initials(name: string) {
 }
 
 function Avatar({ name, photo, size = "h-11 w-11" }: { name: string; photo?: string | null; size?: string }) {
+  const [imageFailed, setImageFailed] = useState(false);
   return (
     <div className={`${size} relative grid shrink-0 place-items-center overflow-hidden rounded-full border border-[#343a42] bg-[#20252c]`} aria-label={name}>
-      {photo && <img src={photo} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
-      <span className="relative z-10 text-[11px] font-semibold tracking-wide text-[#d9c78e]">{initials(name)}</span>
+      {photo && !imageFailed ? <img src={photo} alt="" aria-hidden="true" onError={() => setImageFailed(true)} className="absolute inset-0 h-full w-full object-cover" /> : <span className="text-[11px] font-semibold tracking-wide text-[#d9c78e]">{initials(name)}</span>}
     </div>
   );
 }
@@ -215,12 +215,9 @@ export default function Community() {
       id: `user-${Date.now()}`,
       author: "You",
       role: "Orax community member",
-      influence: "Community contributor",
-      title: "A new market idea",
       time: "Just now",
-      sentiment: "Bullish",
       body: composer.trim(),
-      tags: ["#OraxHub"],
+      tags: [],
       photo: profilePhoto || "/avatar-faisal-round.png",
       media: composerMedia || undefined,
       likes: 0,
@@ -257,7 +254,7 @@ export default function Community() {
       <header className="sticky top-0 z-50 border-b border-[#242A32] bg-[#080A0D]/95 backdrop-blur-xl">
         <div className="relative mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-3 sm:gap-4 sm:px-5">
           <button type="button" onClick={() => nav("/hub")} aria-label="ORAX Hub home" className="flex shrink-0 items-center gap-2 rounded-lg px-1 text-left">
-            <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#C5A34B]/35 bg-[#C5A34B]/10 text-sm font-bold text-[#C5A34B]">O</span>
+            <img src="/orax-logo.png" alt="ORAX" className="h-8 w-8 rounded-lg object-contain" />
             <span className="hidden sm:block"><span className="block text-[12px] font-bold tracking-[0.12em]">ORAX</span><span className="block text-[9px] text-[#9299A4]">Network</span></span>
           </button>
           <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg border border-[#242A32] bg-[#11151B] px-3 transition-colors focus-within:border-[#C5A34B]/60 sm:max-w-xl">
@@ -268,7 +265,7 @@ export default function Community() {
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
             <button type="button" aria-label="Discover people" title="Discover people" onClick={() => { setPeopleOpen(value => !value); setCalendarOpen(false); }} className={`grid h-9 w-8 place-items-center rounded-lg transition-colors sm:w-9 ${peopleOpen ? "bg-[#171C23] text-[#C5A34B]" : "text-[#9299A4] hover:bg-[#171C23] hover:text-[#F5F5F5]"}`}><UserPlus size={18} /></button>
             <button type="button" aria-label="Community calendar" title="Community calendar" onClick={() => { setCalendarOpen(value => !value); setPeopleOpen(false); }} className={`grid h-9 w-8 place-items-center rounded-lg transition-colors sm:w-9 ${calendarOpen ? "bg-[#171C23] text-[#C5A34B]" : "text-[#9299A4] hover:bg-[#171C23] hover:text-[#F5F5F5]"}`}><CalendarDays size={18} /></button>
-            <button type="button" aria-label="Hub notifications" title="Hub notifications" onClick={() => nav("/notifications")} className="relative grid h-9 w-8 place-items-center rounded-lg text-[#9299A4] transition-colors hover:bg-[#171C23] hover:text-[#F5F5F5] sm:w-9"><Bell size={18} /><span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#C5A34B]" /></button>
+            <button type="button" aria-label="Hub notifications" title="Hub notifications" onClick={() => nav("/notifications")} className="relative grid h-9 w-8 place-items-center rounded-lg text-[#9299A4] transition-colors hover:bg-[#171C23] hover:text-[#F5F5F5] sm:w-9"><MessageCircle size={18} /><span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#C5A34B]" /></button>
             <button type="button" aria-label="Open profile" title="Profile" onClick={() => nav("/profile-center")} className="ml-1 rounded-full ring-1 ring-[#343a42] transition hover:ring-[#C5A34B]/60"><Avatar name="Faisal Orax" photo={profilePhoto || "/avatar-faisal-round.png"} size="h-8 w-8" /></button>
           </div>
           {peopleOpen && (
@@ -308,13 +305,14 @@ export default function Community() {
           </div>
 
           <section id="hub-composer" className="mb-4 rounded-xl border border-[#242A32] bg-[#11151B] p-3.5 sm:p-4">
+            <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={event => attachImage(event.target.files?.[0])} />
             <div className="flex items-start gap-3">
               <Avatar name="Faisal Orax" photo={profilePhoto || "/avatar-faisal-round.png"} size="h-9 w-9" />
               <div className="min-w-0 flex-1">
-                {composerOpen ? <textarea autoFocus value={composer} onChange={event => setComposer(event.target.value)} rows={3} placeholder="Share a market insight or property update..." className="min-h-[76px] w-full resize-y bg-transparent py-1 text-[13px] leading-relaxed text-[#F5F5F5] outline-none placeholder:text-[#9299A4]" /> : <button type="button" onClick={() => setComposerOpen(true)} className="w-full py-2 text-left text-[13px] text-[#9299A4] hover:text-[#F5F5F5]">Share a market insight or property update...</button>}
+                {composerOpen ? <textarea autoFocus value={composer} onChange={event => setComposer(event.target.value)} rows={3} placeholder="Share a market insight or property update..." className="min-h-[76px] w-full resize-y bg-transparent py-1 text-[13px] leading-relaxed text-[#F5F5F5] outline-none placeholder:text-[#9299A4]" /> : <div className="flex items-center gap-2"><button type="button" onClick={() => setComposerOpen(true)} className="min-w-0 flex-1 py-2 text-left text-[13px] text-[#9299A4] hover:text-[#F5F5F5]">Share a market insight or property update...</button><button type="button" aria-label="Attach image" title="Attach image" onClick={() => fileInputRef.current?.click()} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#9299A4] hover:bg-[#171C23] hover:text-[#C5A34B]"><ImagePlus size={17} /></button></div>}
                 {composerMedia && <div className="relative mt-2 inline-block"><img src={composerMedia} alt="Selected post attachment" className="max-h-40 max-w-full rounded-lg border border-[#242A32] object-cover" /><button type="button" aria-label="Remove attached image" onClick={() => setComposerMedia(null)} className="absolute right-1 top-1 rounded-full bg-black/70 p-1 text-white"><X size={14} /></button></div>}
                 {(composerOpen || composerMedia) && <div className="mt-2 flex items-center justify-between border-t border-[#242A32] pt-2.5">
-                  <div className="flex items-center gap-2"><input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={event => attachImage(event.target.files?.[0])} /><button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] font-medium text-[#9299A4] hover:bg-[#171C23] hover:text-[#C5A34B]"><ImagePlus size={15} /> Add image</button><span className="hidden text-[10px] text-[#9299A4] sm:inline">Share a considered, useful update.</span></div>
+                  <div className="flex items-center gap-2"><button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] font-medium text-[#9299A4] hover:bg-[#171C23] hover:text-[#C5A34B]"><ImagePlus size={15} /> Add image</button><span className="hidden text-[10px] text-[#9299A4] sm:inline">Share a considered, useful update.</span></div>
                   <div className="flex items-center gap-2"><button type="button" onClick={() => { setComposerOpen(false); setComposer(""); setComposerMedia(null); }} className="rounded-md px-2 py-1.5 text-[10px] font-medium text-[#9299A4] hover:text-white">Cancel</button><button type="button" onClick={publish} className="rounded-lg bg-[#C5A34B] px-3.5 py-2 text-[11px] font-semibold text-[#080A0D] transition-colors hover:bg-[#d3b765]">Publish</button></div>
                 </div>}
               </div>
@@ -337,9 +335,9 @@ export default function Community() {
                 <div className="flex min-w-0 items-start gap-2.5">
                   <Avatar name={post.author} photo={post.photo} size="h-10 w-10" />
                   <div className="min-w-0 flex-1">
-                    <div className="flex min-w-0 items-center gap-1.5"><span className="truncate text-[13px] font-semibold text-[#F5F5F5]">{post.author}</span>{post.official && <BadgeCheck size={14} className="shrink-0 text-[#C5A34B]" aria-label="Verified organization" />}<span className={`ml-auto shrink-0 rounded px-1.5 py-0.5 text-[9px] font-medium ${post.sentiment === "Bullish" ? "bg-[#22B889]/10 text-[#22B889]" : "bg-[#E15D64]/10 text-[#E15D64]"}`}>{post.sentiment}</span></div>
+                    <div className="flex min-w-0 items-center gap-1.5"><span className="truncate text-[13px] font-semibold text-[#F5F5F5]">{post.author}</span>{post.official && <BadgeCheck size={14} className="shrink-0 text-[#C5A34B]" aria-label="Verified organization" />}{post.sentiment && <span className={`ml-auto shrink-0 rounded px-1.5 py-0.5 text-[9px] font-medium ${post.sentiment === "Bullish" ? "bg-[#22B889]/10 text-[#22B889]" : "bg-[#E15D64]/10 text-[#E15D64]"}`}>{post.sentiment}</span>}</div>
                     <p className="mt-0.5 truncate text-[11px] text-[#b1b7c0]">{post.role}</p>
-                    <p className="mt-0.5 text-[10px] text-[#9299A4]">{post.time} <span className="px-0.5">·</span> {post.influence}</p>
+                    <p className="mt-0.5 text-[10px] text-[#9299A4]">{post.time}{post.influence && <> <span className="px-0.5">·</span> {post.influence}</>}</p>
                   </div>
                   <div className="relative shrink-0">
                     <button type="button" aria-label="Post options" onClick={() => setOpenMenuFor(current => current === post.id ? null : post.id)} className="rounded-md p-1 text-[#9299A4] hover:bg-[#171C23] hover:text-white"><MoreHorizontal size={18} /></button>
@@ -347,10 +345,10 @@ export default function Community() {
                   </div>
                 </div>
                 {post.official && <div className="mt-3 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#C5A34B]"><Pin size={11} /> Official announcement</div>}
-                <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#F5F5F5]">{post.title}</h3>
-                <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-[1.6] text-[#c5c9cf]">{isExpanded ? post.body : `${post.body.slice(0, 220)}${post.body.length > 220 ? "…" : ""}`}{!isExpanded && post.body.length > 220 && <button type="button" onClick={() => toggle(expandedPosts, setExpandedPosts, post.id)} className="ml-1 font-medium text-[#C5A34B]">Read more</button>}</p>
-                {post.symbols && <div className="mt-3 flex flex-wrap gap-1.5">{post.symbols.filter(symbol => symbol.value !== post.metric?.value).map(symbol => <span key={symbol.label} className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10px] font-medium ${symbol.tone === "green" ? "border-[#22B889]/20 bg-[#22B889]/[0.06] text-[#22B889]" : symbol.tone === "red" ? "border-[#E15D64]/20 bg-[#E15D64]/[0.06] text-[#E15D64]" : "border-[#343a42] bg-[#171C23] text-[#d4c28a]"}`}><span>{symbol.label}</span><span className="text-current/80">{symbol.value}</span></span>)}</div>}
-                {post.media && <div className="mt-3 overflow-hidden rounded-lg border border-[#242A32] bg-[#080A0D]"><img src={post.media} alt={`${post.author} post attachment`} className={`block max-h-56 w-full ${post.official ? "object-contain p-5" : "object-cover"}`} /></div>}
+                {post.title && <h3 className="mt-3 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#F5F5F5]">{post.title}</h3>}
+                <p className={`${post.title ? "mt-1.5" : "mt-3"} whitespace-pre-wrap text-[13px] leading-[1.6] text-[#c5c9cf]`}>{isExpanded ? post.body : `${post.body.slice(0, 220)}${post.body.length > 220 ? "…" : ""}`}{!isExpanded && post.body.length > 220 && <button type="button" onClick={() => toggle(expandedPosts, setExpandedPosts, post.id)} className="ml-1 font-medium text-[#C5A34B]">Read more</button>}</p>
+                {post.media && <div className="mt-3 aspect-video overflow-hidden rounded-lg border border-[#242A32] bg-[#080A0D]"><img src={post.media} alt={`${post.author} post attachment`} className={`block h-full w-full ${post.official ? "object-contain p-5" : "object-cover"}`} /></div>}
+                {post.symbols && <div className="mt-3 flex flex-wrap gap-1.5">{post.symbols.map(symbol => <span key={symbol.label} className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10px] font-medium ${symbol.tone === "green" ? "border-[#22B889]/20 bg-[#22B889]/[0.06] text-[#22B889]" : symbol.tone === "red" ? "border-[#E15D64]/20 bg-[#E15D64]/[0.06] text-[#E15D64]" : "border-[#343a42] bg-[#171C23] text-[#d4c28a]"}`}><span>{symbol.label}</span><span className="text-current/80">{symbol.value}</span></span>)}</div>}
                 {post.metric && <div className="mt-3"><InsightCard metric={post.metric} /></div>}
                 {post.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1">{post.tags.map(tag => <span key={tag} className="text-[10px] font-medium text-[#C5A34B]">{tag}</span>)}</div>}
                 {isExpanded && <div className="mt-3 rounded-lg border border-[#242A32] bg-[#0d1116] p-3 text-[11px] leading-relaxed text-[#9299A4]"><span className="font-semibold text-[#c5c9cf]">Due diligence</span><p className="mt-1">Review official documents, settlement information, and risk disclosures before making an investment decision.</p></div>}
